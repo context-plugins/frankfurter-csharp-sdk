@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace FrankfurterApi.Core.Enum;
 
-public sealed class StringEnumConverter<TEnum> : JsonConverter<TEnum> where TEnum : StringEnum<TEnum>
+internal sealed class StringEnumConverter<TEnum> : JsonConverter<TEnum> where TEnum : StringEnum<TEnum>
 {
     private static readonly ConcurrentDictionary<Type, Func<string, TEnum>> FromValueCoreCache = new();
 

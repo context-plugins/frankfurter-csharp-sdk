@@ -1,19 +1,19 @@
 using System.Net.Http;
 using System.Net.Http.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Extensions;
 
 namespace FrankfurterApi.Core.Request;
 
-internal sealed class JsonRequest<TData> : IRequest
+internal sealed class JsonRequest<TData>(TData data, JsonSerializerOptions options) : IRequest
 {
-    private readonly TData _data;
-
-    public JsonRequest(TData data) => _data = data;
-
-    public HttpContent Get() => JsonContent.Create(_data);
+    public HttpContent Get() => JsonContent.Create(data, options: options);
     public bool CanRetry => true;
 }
 
 internal static class JsonRequest
 {
-    public static JsonRequest<TData> Create<TData>(TData data) => new(data);
+    public static JsonRequest<TData> Create<TData>(TData data, JsonConverter? converter = null) =>
+        new(data, converter.ToWebOptions());
 }

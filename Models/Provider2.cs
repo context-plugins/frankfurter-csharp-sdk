@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Models;
 using FrankfurterApi.Core.Validation.Attributes;
 
 namespace FrankfurterApi.Models;
@@ -31,4 +32,7 @@ public record Provider2
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("excluded")]
     public bool? Excluded { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

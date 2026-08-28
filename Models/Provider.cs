@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Models;
 using FrankfurterApi.Core.Validation;
 using FrankfurterApi.Core.Validation.Attributes;
 using FrankfurterApi.Models.Enums;
@@ -92,4 +93,7 @@ public record Provider
     /// </summary>
     [JsonPropertyName("currencies")]
     public required IReadOnlyList<string> Currencies { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Models;
 using FrankfurterApi.Core.Validation.Attributes;
 
 namespace FrankfurterApi.Models;
@@ -38,4 +39,7 @@ public record Rate
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("providers")]
     public IReadOnlyList<Provider2>? Providers { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

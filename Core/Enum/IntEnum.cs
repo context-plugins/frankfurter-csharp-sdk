@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
 
 namespace FrankfurterApi.Core.Enum;
@@ -41,6 +42,6 @@ public abstract record IntEnum<TEnum> : TypedEnum<int, TEnum>
     /// <summary>
     /// Tries to get a known value, returns false if value is not predefined
     /// </summary>
-    public static bool TryGetKnownValue(int value, out TEnum? result) =>
+    public static bool TryGetKnownValue(int value, [NotNullWhen(true)] out TEnum? result) =>
         KnownValues.TryGetValue(value, out result);
 }

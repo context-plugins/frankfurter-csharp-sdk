@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Models;
 using FrankfurterApi.Core.Validation;
 using FrankfurterApi.Core.Validation.Attributes;
 
@@ -25,4 +26,7 @@ public record Peg
     [JsonPropertyName("source")]
     [Format(FormatKind.Uri)]
     public string? Source { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

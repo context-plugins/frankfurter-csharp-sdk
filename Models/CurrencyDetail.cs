@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Models;
 
 namespace FrankfurterApi.Models;
 
@@ -44,4 +45,7 @@ public record CurrencyDetail
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("peg")]
     public Peg? Peg { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

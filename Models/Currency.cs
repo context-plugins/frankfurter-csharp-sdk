@@ -1,5 +1,6 @@
 using System;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Models;
 
 namespace FrankfurterApi.Models;
 
@@ -44,4 +45,7 @@ public record Currency
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("end_date")]
     public DateTimeOffset? EndDate { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
 }

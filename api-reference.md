@@ -97,9 +97,9 @@ try
 }
 catch (SdkException<GetCurrencyError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetNotFound1(out var error))
     {
-        // TODO: Handle 'error' of type GetCurrencyError
+        // TODO: Handle 'error' of type NotFound1
     }
 }
 ```
@@ -218,9 +218,9 @@ try
 }
 catch (SdkException<GetRateError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetNotFound1(out var error))
     {
-        // TODO: Handle 'error' of type GetRateError
+        // TODO: Handle 'error' of type NotFound1
     }
 }
 ```
@@ -289,9 +289,9 @@ try
 }
 catch (SdkException<GetRatesError> ex)
 {
-    if (ex.Error.TryGetError(out var error))
+    if (ex.Error.TryGetNotFound1(out var error))
     {
-        // TODO: Handle 'error' of type GetRatesError
+        // TODO: Handle 'error' of type NotFound1
     }
 }
 ```
