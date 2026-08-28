@@ -1,7 +1,7 @@
 using System.Net.Http;
-using FrankfurterApi.Core.Extensions;
+using Frankfurter.Core.Extensions;
 
-namespace FrankfurterApi.Core.Request;
+namespace Frankfurter.Core.Request;
 
 internal sealed class EmptyBody : IRequest
 {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 
-namespace FrankfurterApi.Core.Configuration;
+namespace Frankfurter.Core.Configuration;
 
 public record LoggingOptions
 {

@@ -1,6 +1,6 @@
 using System;
 
-namespace FrankfurterApi.Core.Exceptions;
+namespace Frankfurter.Core.Exceptions;
 
 public abstract class SseException : Exception
 {

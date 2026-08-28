@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace FrankfurterApi.Core.Webhooks;
+namespace Frankfurter.Core.Webhooks;
 
 public abstract class WebhookEventParser<TEvent>
     where TEvent : class

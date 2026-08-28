@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using FrankfurterApi.Core.Models;
+using Frankfurter.Core.Models;
 
-namespace FrankfurterApi.Models;
+namespace Frankfurter.Models;
 
 public record CurrencyDetail
 {

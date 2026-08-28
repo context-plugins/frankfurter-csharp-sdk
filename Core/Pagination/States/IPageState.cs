@@ -1,6 +1,6 @@
 using System.Net.Http.Headers;
 
-namespace FrankfurterApi.Core.Pagination.States;
+namespace Frankfurter.Core.Pagination.States;
 
 internal interface IPageState<in TResponse, out TState>
 {

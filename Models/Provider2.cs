@@ -1,9 +1,9 @@
 using System;
 using System.Text.Json.Serialization;
-using FrankfurterApi.Core.Models;
-using FrankfurterApi.Core.Validation.Attributes;
+using Frankfurter.Core.Models;
+using Frankfurter.Core.Validation.Attributes;
 
-namespace FrankfurterApi.Models;
+namespace Frankfurter.Models;
 
 public record Provider2
 {

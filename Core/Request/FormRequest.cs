@@ -4,9 +4,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using FrankfurterApi.Core.Models;
+using Frankfurter.Core.Models;
 
-namespace FrankfurterApi.Core.Request;
+namespace Frankfurter.Core.Request;
 
 internal sealed class FormRequest : IRequest
 {

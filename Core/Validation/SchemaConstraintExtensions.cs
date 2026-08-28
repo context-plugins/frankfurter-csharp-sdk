@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.RegularExpressions;
 
-namespace FrankfurterApi.Core.Validation;
+namespace Frankfurter.Core.Validation;
 
 internal static class SchemaConstraintExtensions
 {

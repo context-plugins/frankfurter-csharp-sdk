@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text.Json;
-using FrankfurterApi.Core.Extensions;
+using Frankfurter.Core.Extensions;
 
-namespace FrankfurterApi.Core.Models;
+namespace Frankfurter.Core.Models;
 
 public sealed class AdditionalProperties : IDictionary<string, JsonElement>, IEquatable<AdditionalProperties>
 {

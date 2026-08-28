@@ -1,3 +1,3 @@
-namespace FrankfurterApi.Core.Models;
+namespace Frankfurter.Core.Models;
 
 public readonly record struct HeaderParam(string Key, object? Value);

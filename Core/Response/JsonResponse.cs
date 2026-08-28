@@ -3,9 +3,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using FrankfurterApi.Core.Extensions;
+using Frankfurter.Core.Extensions;
 
-namespace FrankfurterApi.Core.Response;
+namespace Frankfurter.Core.Response;
 
 internal sealed class JsonResponse<TResponse> : IResponse<TResponse>
 {

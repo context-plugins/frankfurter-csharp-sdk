@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace FrankfurterApi.Core.Webhooks.Signing;
+namespace Frankfurter.Core.Webhooks.Signing;
 
 internal abstract record SignatureAlgorithm
 {

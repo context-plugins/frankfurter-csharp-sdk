@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Net.Http.Headers;
-using FrankfurterApi.Core.Extensions;
-using FrankfurterApi.Core.Models;
+using Frankfurter.Core.Extensions;
+using Frankfurter.Core.Models;
 
-namespace FrankfurterApi.Core.Request;
+namespace Frankfurter.Core.Request;
 
 internal sealed class BinaryRequest : IRequest
 {

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
-using FrankfurterApi.Core.Hooks;
+using Frankfurter.Core.Hooks;
 
-namespace FrankfurterApi.Core;
+namespace Frankfurter.Core;
 
 public sealed record RequestOptions
 {

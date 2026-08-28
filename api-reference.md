@@ -1,6 +1,6 @@
 # Reference
 
-> Source: [FrankfurterApiClient](FrankfurterApiClient.cs)
+> Source: [FrankfurterClient](FrankfurterClient.cs)
 
 <details>
 <summary><code>Task&lt;IReadOnlyList&lt;Currency&gt;&gt; GetCurrencies(Scope? scope, string? providers, RequestOptions? requestOptions = null, CancellationToken ct = default);</code></summary>

@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace FrankfurterApi.Core.Models;
+namespace Frankfurter.Core.Models;
 
 public sealed class ErrorByteContent
 {

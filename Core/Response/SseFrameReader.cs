@@ -5,9 +5,9 @@ using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using FrankfurterApi.Core.Exceptions;
+using Frankfurter.Core.Exceptions;
 
-namespace FrankfurterApi.Core.Response;
+namespace Frankfurter.Core.Response;
 
 internal static class SseFrameReader
 {

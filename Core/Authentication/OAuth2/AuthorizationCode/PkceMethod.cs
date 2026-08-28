@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FrankfurterApi.Core.Enum;
+using Frankfurter.Core.Enum;
 
-namespace FrankfurterApi.Core.Authentication.OAuth2.AuthorizationCode;
+namespace Frankfurter.Core.Authentication.OAuth2.AuthorizationCode;
 
 [JsonConverter(typeof(StringEnumConverter<PkceMethod>))]
 public sealed record PkceMethod : StringEnum<PkceMethod>

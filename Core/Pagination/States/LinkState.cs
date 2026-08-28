@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
-using FrankfurterApi.Core.Models;
+using Frankfurter.Core.Models;
 
-namespace FrankfurterApi.Core.Pagination.States;
+namespace Frankfurter.Core.Pagination.States;
 
 internal sealed record LinkState<TResponse> : IPageState<TResponse, LinkState<TResponse>>
 {

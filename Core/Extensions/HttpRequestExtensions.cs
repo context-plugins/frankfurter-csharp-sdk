@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Net.Http.Headers;
-using FrankfurterApi.Core.Models;
+using Frankfurter.Core.Models;
 
-namespace FrankfurterApi.Core.Extensions;
+namespace Frankfurter.Core.Extensions;
 
 internal static class HttpRequestExtensions
 {

@@ -4,7 +4,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace FrankfurterApi.Core.Webhooks.Signing;
+namespace Frankfurter.Core.Webhooks.Signing;
 
 internal sealed class SignatureVerifier
 {

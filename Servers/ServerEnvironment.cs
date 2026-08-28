@@ -1,8 +1,8 @@
 using System;
 using System.Text.Json.Serialization;
-using FrankfurterApi.Core.Enum;
+using Frankfurter.Core.Enum;
 
-namespace FrankfurterApi.Servers;
+namespace Frankfurter.Servers;
 
 [JsonConverter(typeof(StringEnumConverter<ServerEnvironment>))]
 public record ServerEnvironment : StringEnum<ServerEnvironment>

@@ -6,7 +6,7 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FrankfurterApi.Core.ErrorResponse;
+namespace Frankfurter.Core.ErrorResponse;
 
 public sealed class RawError
 {

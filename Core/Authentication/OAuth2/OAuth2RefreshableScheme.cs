@@ -4,7 +4,7 @@ using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FrankfurterApi.Core.Authentication.OAuth2;
+namespace Frankfurter.Core.Authentication.OAuth2;
 
 internal sealed class OAuth2RefreshableScheme<TCredentials> : IRevocableAuthScheme
 {

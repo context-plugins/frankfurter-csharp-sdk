@@ -1,20 +1,20 @@
 <!-- Generated file — do not edit; regenerated with the SDK. -->
 
-# SDK map — Frankfurter API (.NET)
+# SDK map — Frankfurter (.NET)
 
 > A generated table of contents for this SDK. Consult this map and its sub-pages to learn signatures, error types, and server/auth wiring **by lookup**. Model shapes and enum values are *not* duplicated here — the map names the file declaring each type; read the shape there. The compiler is the backstop: a wrong name fails to build.
 
 |  |  |
 | --- | --- |
-| SDK display name | Frankfurter API |
-| Root namespace | `FrankfurterApi` |
+| SDK display name | Frankfurter |
+| Root namespace | `Frankfurter` |
 | Target framework | `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
 | API spec version | `2.1.1` |
 | Generator | APIMatic |
 
 Staleness check: the API spec version above changes when the SDK is regenerated from a new spec. If a lookup here fails to compile, trust the compiler and re-read the source file named in the row.
 
-All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file and `FrankfurterApi.csproj` — never to the page that carries them. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
+All `Source` paths on this map and its sub-pages are relative to the **SDK root** — the directory holding this file and `Frankfurter.csproj` — never to the page that carries them. Open them as-is from the SDK root, from any page; if the SDK sits under a subdirectory of a larger repo, prefix that subdirectory.
 
 ---
 
@@ -24,26 +24,26 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 var httpClient = new HttpClient();
 // TODO: configure more client options here
 var options =
-    new FrankfurterApiClientOptions
+    new FrankfurterClientOptions
     {
         Environment = ServerEnvironment.Production,
     };
-var client = new FrankfurterApiClient(httpClient, options);
+var client = new FrankfurterClient(httpClient, options);
 ```
 
-DI alternative (`services.AddFrankfurterApiClient`):
+DI alternative (`services.AddFrankfurterClient`):
 
 ```csharp
-services.AddFrankfurterApiClient(options =>
+services.AddFrankfurterClient(options =>
     {
         options.Environment = ServerEnvironment.Production;
         // TODO: configure more client options here
     });
 ```
 
-Every operation is a method on the client. Source: `FrankfurterApiClient.cs`. The only constructor is `FrankfurterApiClient(HttpClient httpClient, FrankfurterApiClientOptions options)`.
+Every operation is a method on the client. Source: `FrankfurterClient.cs`. The only constructor is `FrankfurterClient(HttpClient httpClient, FrankfurterClientOptions options)`.
 
-All `FrankfurterApiClientOptions` properties (source: `FrankfurterApiClientOptions.cs`):
+All `FrankfurterClientOptions` properties (source: `FrankfurterClientOptions.cs`):
 
 | Property | Type |
 | --- | --- |
@@ -53,7 +53,7 @@ All `FrankfurterApiClientOptions` properties (source: `FrankfurterApiClientOptio
 | `Server` | `ServerOptions` |
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 
-`RetryOptions` members (namespace `FrankfurterApi.Core.Configuration` — add `using FrankfurterApi.Core.Configuration;`; source: `Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`RetryOptions` members (namespace `Frankfurter.Core.Configuration` — add `using Frankfurter.Core.Configuration;`; source: `Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
 
 | Member | Type |
 | --- | --- |
@@ -133,7 +133,7 @@ Each links to a sub-page with one row per operation: signature with must-pass-ex
 
 | Controller (`client.X`) | Ops | Page |
 | --- | --- | --- |
-| `client` (root) | 5 | [map/operations/FrankfurterApiClient.md](map/operations/FrankfurterApiClient.md) |
+| `client` (root) | 5 | [map/operations/FrankfurterClient.md](map/operations/FrankfurterClient.md) |
 
 ---
 
@@ -153,10 +153,10 @@ Namespaces by content type (add `using` accordingly):
 
 | Contents | Namespace |
 | --- | --- |
-| Client & options (root) | `FrankfurterApi` |
-| Records (`Models/`) | `FrankfurterApi.Models` |
-| Enums (`Models/Enums/`) | `FrankfurterApi.Models.Enums` |
-| Error classes (`Errors/`) | `FrankfurterApi.Errors` |
+| Client & options (root) | `Frankfurter` |
+| Records (`Models/`) | `Frankfurter.Models` |
+| Enums (`Models/Enums/`) | `Frankfurter.Models.Enums` |
+| Error classes (`Errors/`) | `Frankfurter.Errors` |
 
 ---
 

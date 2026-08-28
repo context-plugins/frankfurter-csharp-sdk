@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 using Polly;
 using Polly.Retry;
 using Polly.Timeout;
-using FrankfurterApi.Core.Configuration;
-using FrankfurterApi.Core.Logging;
-using FrankfurterApi.Core.Request;
+using Frankfurter.Core.Configuration;
+using Frankfurter.Core.Logging;
+using Frankfurter.Core.Request;
 
-namespace FrankfurterApi.Core;
+namespace Frankfurter.Core;
 
 internal sealed class ResiliencePipelineFactory
 {

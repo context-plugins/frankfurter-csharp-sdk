@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace FrankfurterApi.Core;
+namespace Frankfurter.Core;
 
 internal static class RuntimeEnvironment
 {

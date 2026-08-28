@@ -1,4 +1,4 @@
-namespace FrankfurterApi.Core.Authentication.OAuth2.Password;
+namespace Frankfurter.Core.Authentication.OAuth2.Password;
 
 public sealed class OAuth2PasswordCredentials
 {

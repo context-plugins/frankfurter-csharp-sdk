@@ -1,6 +1,6 @@
-using FrankfurterApi.Core.Models;
+using Frankfurter.Core.Models;
 
-namespace FrankfurterApi.Servers;
+namespace Frankfurter.Servers;
 
 public class DefaultOptions
 {

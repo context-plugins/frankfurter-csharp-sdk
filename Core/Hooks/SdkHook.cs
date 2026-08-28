@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace FrankfurterApi.Core.Hooks;
+namespace Frankfurter.Core.Hooks;
 
 public abstract class SdkHook
 {

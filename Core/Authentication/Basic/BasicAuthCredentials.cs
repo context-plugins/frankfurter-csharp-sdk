@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace FrankfurterApi.Core.Authentication.Basic;
+namespace Frankfurter.Core.Authentication.Basic;
 
 public sealed class BasicAuthCredentials
 {

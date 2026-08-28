@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace FrankfurterApi.Core.Extensions;
+namespace Frankfurter.Core.Extensions;
 
 internal static class CollectionExtensions
 {

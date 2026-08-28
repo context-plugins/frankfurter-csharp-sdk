@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FrankfurterApi.Core.Enum;
+using Frankfurter.Core.Enum;
 
-namespace FrankfurterApi.Models.Enums;
+namespace Frankfurter.Models.Enums;
 
 /// <summary>
 /// How often the provider publishes rates. Determines the unit of publishes_missed: a count of days, ISO weeks, or calendar months. Null for historical-only providers with no scheduled cadence.

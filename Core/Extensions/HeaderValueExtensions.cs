@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Net.Http.Headers;
 
-namespace FrankfurterApi.Core.Extensions;
+namespace Frankfurter.Core.Extensions;
 
 internal static class HeaderValueExtensions
 {

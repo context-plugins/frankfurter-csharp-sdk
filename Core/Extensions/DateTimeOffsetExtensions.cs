@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace FrankfurterApi.Core.Extensions;
+namespace Frankfurter.Core.Extensions;
 
 internal static class DateTimeOffsetExtensions
 {

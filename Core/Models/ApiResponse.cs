@@ -1,7 +1,7 @@
-using FrankfurterApi.Core.ErrorResponse;
-using FrankfurterApi.Core.Response;
+using Frankfurter.Core.ErrorResponse;
+using Frankfurter.Core.Response;
 
-namespace FrankfurterApi.Core.Models;
+namespace Frankfurter.Core.Models;
 
 internal sealed class ApiResponse<TResponse, TError>
 {

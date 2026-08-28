@@ -2,9 +2,9 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Net;
 using System.Net.Http.Headers;
-using FrankfurterApi.Core.Exceptions;
+using Frankfurter.Core.Exceptions;
 
-namespace FrankfurterApi.Core.Models;
+namespace Frankfurter.Core.Models;
 
 /// <summary>
 ///     Represents either a successful response of type <typeparamref name="TResponse" />

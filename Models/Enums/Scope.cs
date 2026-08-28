@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using FrankfurterApi.Core.Enum;
+using Frankfurter.Core.Enum;
 
-namespace FrankfurterApi.Models.Enums;
+namespace Frankfurter.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Scope>))]
 public sealed record Scope : StringEnum<Scope>

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.Extensions.Logging;
 
-namespace FrankfurterApi.Core.Logging;
+namespace Frankfurter.Core.Logging;
 
 internal static partial class SdkLog
 {

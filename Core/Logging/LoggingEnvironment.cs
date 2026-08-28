@@ -1,8 +1,8 @@
 using System;
 using Microsoft.Extensions.Logging;
-using FrankfurterApi.Core.Configuration;
+using Frankfurter.Core.Configuration;
 
-namespace FrankfurterApi.Core.Logging;
+namespace Frankfurter.Core.Logging;
 
 internal static class LoggingEnvironment
 {

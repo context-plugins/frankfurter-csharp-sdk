@@ -2,10 +2,10 @@ using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using FrankfurterApi.Core.Models;
-using FrankfurterApi.Core.Response;
+using Frankfurter.Core.Models;
+using Frankfurter.Core.Response;
 
-namespace FrankfurterApi.Core.ErrorResponse;
+namespace Frankfurter.Core.ErrorResponse;
 
 public abstract class ApiError
 {

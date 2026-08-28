@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
-using FrankfurterApi.Core.Models;
-using FrankfurterApi.Core.Validation;
-using FrankfurterApi.Core.Validation.Attributes;
-using FrankfurterApi.Models.Enums;
+using Frankfurter.Core.Models;
+using Frankfurter.Core.Validation;
+using Frankfurter.Core.Validation.Attributes;
+using Frankfurter.Models.Enums;
 
-namespace FrankfurterApi.Models;
+namespace Frankfurter.Models;
 
 public record Provider
 {

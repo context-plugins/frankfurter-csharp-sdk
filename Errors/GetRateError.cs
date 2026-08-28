@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using FrankfurterApi.Core.ErrorResponse;
-using FrankfurterApi.Core.Models;
-using FrankfurterApi.Models;
+using Frankfurter.Core.ErrorResponse;
+using Frankfurter.Core.Models;
+using Frankfurter.Models;
 
-namespace FrankfurterApi.Errors;
+namespace Frankfurter.Errors;
 
 public sealed class GetRateError : ApiError
 {
