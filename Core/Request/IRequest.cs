@@ -1,6 +1,6 @@
 using System.Net.Http;
 
-namespace Frankfurter.Core.Request;
+namespace FrankfurterApi.Core.Request;
 
 internal interface IRequest
 {

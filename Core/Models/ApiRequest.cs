@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Net.Http;
-using Frankfurter.Core.Authentication;
-using Frankfurter.Core.Request;
+using FrankfurterApi.Core.Authentication;
+using FrankfurterApi.Core.Request;
 
-namespace Frankfurter.Core.Models;
+namespace FrankfurterApi.Core.Models;
 
 internal sealed class ApiRequest
 {

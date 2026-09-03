@@ -1,6 +1,6 @@
 using System;
 
-namespace Frankfurter.Core.Exceptions;
+namespace FrankfurterApi.Core.Exceptions;
 
 public sealed class SseTimeoutException : SseException
 {

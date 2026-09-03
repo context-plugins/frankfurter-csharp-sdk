@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Frankfurter.Core.Models;
+using FrankfurterApi.Core.Models;
 
-namespace Frankfurter.Core;
+namespace FrankfurterApi.Core;
 
 internal sealed class UriFactory
 {

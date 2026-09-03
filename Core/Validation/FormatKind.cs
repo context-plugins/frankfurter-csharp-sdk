@@ -1,4 +1,4 @@
-namespace Frankfurter.Core.Validation;
+namespace FrankfurterApi.Core.Validation;
 
 public enum FormatKind
 {

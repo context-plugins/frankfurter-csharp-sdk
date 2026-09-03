@@ -2,9 +2,9 @@ using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Frankfurter.Core.Extensions;
+using FrankfurterApi.Core.Extensions;
 
-namespace Frankfurter.Core.Request;
+namespace FrankfurterApi.Core.Request;
 
 internal sealed class JsonRequest<TData>(TData data, JsonSerializerOptions options) : IRequest
 {

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
-using Frankfurter.Core.Models;
+using FrankfurterApi.Core.Models;
 
-namespace Frankfurter.Core.Request;
+namespace FrankfurterApi.Core.Request;
 
 internal sealed class FormUrlEncodedRequest : IRequest
 {

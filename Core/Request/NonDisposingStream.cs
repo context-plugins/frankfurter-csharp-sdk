@@ -3,7 +3,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Frankfurter.Core.Request;
+namespace FrankfurterApi.Core.Request;
 
 internal sealed class NonDisposingStream : Stream
 {

@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Frankfurter.Core;
+namespace FrankfurterApi.Core;
 
 internal sealed class AsyncLock
 {

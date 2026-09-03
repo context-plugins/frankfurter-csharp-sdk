@@ -1,4 +1,4 @@
-namespace Frankfurter.Core.Models;
+namespace FrankfurterApi.Core.Models;
 
 internal enum SerializationFormat
 {

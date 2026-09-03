@@ -3,29 +3,29 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Frankfurter.Core;
-using Frankfurter.Core.ErrorResponse;
-using Frankfurter.Core.Exceptions;
-using Frankfurter.Core.Extensions;
-using Frankfurter.Core.Logging;
-using Frankfurter.Core.Models;
-using Frankfurter.Core.Request;
-using Frankfurter.Core.Response;
-using Frankfurter.Errors;
-using Frankfurter.Models;
-using Frankfurter.Models.Enums;
+using FrankfurterApi.Core;
+using FrankfurterApi.Core.ErrorResponse;
+using FrankfurterApi.Core.Exceptions;
+using FrankfurterApi.Core.Extensions;
+using FrankfurterApi.Core.Logging;
+using FrankfurterApi.Core.Models;
+using FrankfurterApi.Core.Request;
+using FrankfurterApi.Core.Response;
+using FrankfurterApi.Errors;
+using FrankfurterApi.Models;
+using FrankfurterApi.Models.Enums;
 
-namespace Frankfurter;
+namespace FrankfurterApi;
 
 /// <summary>
 /// Frankfurter is an open-source API for current and historical foreign exchange rates published by central banks.
 /// </summary>
-public sealed class FrankfurterClient
+public sealed class FrankfurterApiClient
 {
     private readonly RawClient _rawClient;
     private readonly Server _server;
 
-    public FrankfurterClient(HttpClient httpClient, FrankfurterClientOptions options)
+    public FrankfurterApiClient(HttpClient httpClient, FrankfurterApiClientOptions options)
     {
         _server = new Server(options.Environment, options.Server);
         var queryParameterFactory = new QueryParameterFactory([]);
@@ -33,14 +33,14 @@ public sealed class FrankfurterClient
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
         var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory =
-            new HeadersFactory([new HeaderParam("User-Agent", "FrankfurterClient/2.1.1 CSharp"),
+            new HeadersFactory([new HeaderParam("User-Agent", "FrankfurterApiClient/2.1.1 CSharp"),
                     new HeaderParam("X-APIMatic-Lang", "CSharp"),
                     new HeaderParam("X-APIMatic-Package-Version", "2.1.1"),
                     new HeaderParam("X-APIMatic-Gen-Version", "4.0.0"),
                     new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
                     new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime)]);
         var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry);
-        var httpLogger = new HttpLogger(options.Logging, "FrankfurterClient");
+        var httpLogger = new HttpLogger(options.Logging, "FrankfurterApiClient");
         _rawClient =
             new RawClient(httpClient,
                 urlFactory,

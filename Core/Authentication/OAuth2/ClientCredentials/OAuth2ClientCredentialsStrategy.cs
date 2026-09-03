@@ -4,12 +4,12 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Frankfurter.Core.ErrorResponse;
-using Frankfurter.Core.Models;
-using Frankfurter.Core.Request;
-using Frankfurter.Core.Response;
+using FrankfurterApi.Core.ErrorResponse;
+using FrankfurterApi.Core.Models;
+using FrankfurterApi.Core.Request;
+using FrankfurterApi.Core.Response;
 
-namespace Frankfurter.Core.Authentication.OAuth2.ClientCredentials;
+namespace FrankfurterApi.Core.Authentication.OAuth2.ClientCredentials;
 
 internal sealed class OAuth2ClientCredentialsStrategy : IOAuth2TokenStrategy<OAuth2ClientCredentials>
 {

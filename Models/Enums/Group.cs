@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Frankfurter.Core.Enum;
+using FrankfurterApi.Core.Enum;
 
-namespace Frankfurter.Models.Enums;
+namespace FrankfurterApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Group>))]
 public sealed record Group : StringEnum<Group>

@@ -1,7 +1,7 @@
 using System;
 using System.Net.Http.Headers;
 
-namespace Frankfurter.Core.Pagination.States;
+namespace FrankfurterApi.Core.Pagination.States;
 
 internal sealed record OffsetState<TResponse> : IPageState<TResponse, OffsetState<TResponse>>
 {

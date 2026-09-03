@@ -1,4 +1,4 @@
-namespace Frankfurter.Core.Authentication.OAuth2.ClientCredentials;
+namespace FrankfurterApi.Core.Authentication.OAuth2.ClientCredentials;
 
 public sealed class OAuth2ClientCredentials
 {

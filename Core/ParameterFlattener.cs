@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
-using Frankfurter.Core.Models;
+using FrankfurterApi.Core.Models;
 
-namespace Frankfurter.Core;
+namespace FrankfurterApi.Core;
 
 internal static class ParameterFlattener
 {

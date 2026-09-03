@@ -1,6 +1,6 @@
-using Frankfurter.Servers;
+using FrankfurterApi.Servers;
 
-namespace Frankfurter;
+namespace FrankfurterApi;
 
 public class ServerOptions
 {

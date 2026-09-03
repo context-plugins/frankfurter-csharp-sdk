@@ -1,6 +1,6 @@
 using System.Net.Http;
 
-namespace Frankfurter.Core.Extensions;
+namespace FrankfurterApi.Core.Extensions;
 
 internal static class HttpContentExtension
 {

@@ -4,9 +4,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Frankfurter.Core.Exceptions;
+using FrankfurterApi.Core.Exceptions;
 
-namespace Frankfurter.Core.Authentication;
+namespace FrankfurterApi.Core.Authentication;
 
 /// <summary>
 /// Represents multiple alternative schemes (OR logic).

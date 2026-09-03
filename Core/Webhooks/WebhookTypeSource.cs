@@ -1,7 +1,7 @@
 using System;
 using System.Text.Json;
 
-namespace Frankfurter.Core.Webhooks;
+namespace FrankfurterApi.Core.Webhooks;
 
 internal abstract record WebhookTypeSource
 {

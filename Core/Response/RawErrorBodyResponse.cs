@@ -1,9 +1,9 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Frankfurter.Core.ErrorResponse;
+using FrankfurterApi.Core.ErrorResponse;
 
-namespace Frankfurter.Core.Response;
+namespace FrankfurterApi.Core.Response;
 
 internal sealed class RawErrorBodyResponse : IResponse<RawError>
 {

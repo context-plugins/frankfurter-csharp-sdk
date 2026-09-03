@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
-using Frankfurter.Core.Models;
+using FrankfurterApi.Core.Models;
 
-namespace Frankfurter.Models;
+namespace FrankfurterApi.Models;
 
 public record ServiceUnavailable1
 {

@@ -1,6 +1,6 @@
 using System;
 
-namespace Frankfurter.Core.Webhooks.Signing;
+namespace FrankfurterApi.Core.Webhooks.Signing;
 
 internal abstract record SignatureDigestEncoding
 {

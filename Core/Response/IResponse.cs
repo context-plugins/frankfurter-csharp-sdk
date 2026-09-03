@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Frankfurter.Core.Response;
+namespace FrankfurterApi.Core.Response;
 
 internal interface IResponse<TResponse>
 {

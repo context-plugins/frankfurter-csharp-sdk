@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Net.Http;
 
-namespace Frankfurter.Core.Configuration;
+namespace FrankfurterApi.Core.Configuration;
 
 public record RetryOptions
 {

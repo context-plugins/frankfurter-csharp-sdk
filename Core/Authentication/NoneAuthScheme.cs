@@ -2,7 +2,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Frankfurter.Core.Authentication;
+namespace FrankfurterApi.Core.Authentication;
 
 internal sealed class NoneAuthScheme : IAuthScheme
 {

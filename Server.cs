@@ -1,7 +1,7 @@
-using Frankfurter.Core.Models;
-using Frankfurter.Servers;
+using FrankfurterApi.Core.Models;
+using FrankfurterApi.Servers;
 
-namespace Frankfurter;
+namespace FrankfurterApi;
 
 public class Server
 {

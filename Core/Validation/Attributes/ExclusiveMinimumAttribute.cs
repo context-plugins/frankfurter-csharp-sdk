@@ -1,7 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace Frankfurter.Core.Validation.Attributes;
+namespace FrankfurterApi.Core.Validation.Attributes;
 
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field)]
 public sealed class ExclusiveMinimumAttribute : ValidationAttribute

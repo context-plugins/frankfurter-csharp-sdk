@@ -3,15 +3,15 @@ using System.Net.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-namespace Frankfurter;
+namespace FrankfurterApi;
 
 public static class ServiceCollectionExtensions
 {
     extension(IServiceCollection services)
     {
-        public IServiceCollection AddFrankfurterClient(Action<FrankfurterClientOptions>? configure = null)
+        public IServiceCollection AddFrankfurterApiClient(Action<FrankfurterApiClientOptions>? configure = null)
         {
-            var options = new FrankfurterClientOptions();
+            var options = new FrankfurterApiClientOptions();
             configure?.Invoke(options);
             services.AddHttpClient();
             services.AddSingleton(sp =>
@@ -23,7 +23,7 @@ public static class ServiceCollectionExtensions
                         };
                     var httpClientFactory = sp.GetRequiredService<IHttpClientFactory>();
                     var httpClient = httpClientFactory.CreateClient();
-                    return new FrankfurterClient(httpClient, options);
+                    return new FrankfurterApiClient(httpClient, options);
                 });
             return services;
         }

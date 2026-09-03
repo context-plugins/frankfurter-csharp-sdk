@@ -1,9 +1,9 @@
 using System.Text.Json.Serialization;
-using Frankfurter.Core.Models;
-using Frankfurter.Core.Validation;
-using Frankfurter.Core.Validation.Attributes;
+using FrankfurterApi.Core.Models;
+using FrankfurterApi.Core.Validation;
+using FrankfurterApi.Core.Validation.Attributes;
 
-namespace Frankfurter.Models;
+namespace FrankfurterApi.Models;
 
 /// <summary>
 /// Peg metadata, present only for pegged currencies

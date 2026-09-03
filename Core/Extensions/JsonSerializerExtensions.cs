@@ -5,7 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Frankfurter.Core.Extensions;
+namespace FrankfurterApi.Core.Extensions;
 
 internal static class JsonSerializerExtensions
 {

@@ -1,9 +1,9 @@
 using System;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Frankfurter.Core.Extensions;
+using FrankfurterApi.Core.Extensions;
 
-namespace Frankfurter.Core.Converters;
+namespace FrankfurterApi.Core.Converters;
 
 internal sealed class DateOnlyDateTimeOffsetConverter : JsonConverter<DateTimeOffset>
 {

@@ -5,12 +5,12 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Frankfurter.Core.ErrorResponse;
-using Frankfurter.Core.Models;
-using Frankfurter.Core.Request;
-using Frankfurter.Core.Response;
+using FrankfurterApi.Core.ErrorResponse;
+using FrankfurterApi.Core.Models;
+using FrankfurterApi.Core.Request;
+using FrankfurterApi.Core.Response;
 
-namespace Frankfurter.Core.Authentication.OAuth2.AuthorizationCode;
+namespace FrankfurterApi.Core.Authentication.OAuth2.AuthorizationCode;
 
 internal sealed class OAuth2AuthorizationCodeStrategy
     : IOAuth2RefreshableTokenStrategy<OAuth2AuthorizationCodeCredentials>

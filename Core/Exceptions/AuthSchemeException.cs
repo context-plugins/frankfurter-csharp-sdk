@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
-namespace Frankfurter.Core.Exceptions;
+namespace FrankfurterApi.Core.Exceptions;
 
 public sealed class AuthSchemeException : Exception
 {

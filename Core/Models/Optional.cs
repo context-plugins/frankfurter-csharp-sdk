@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace Frankfurter.Core.Models;
+namespace FrankfurterApi.Core.Models;
 
 [DebuggerDisplay("{GetDebuggerDisplay(),nq}")]
 internal readonly record struct Optional<TValue>

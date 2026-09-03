@@ -8,9 +8,9 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
-using Frankfurter.Core.Configuration;
+using FrankfurterApi.Core.Configuration;
 
-namespace Frankfurter.Core.Logging;
+namespace FrankfurterApi.Core.Logging;
 
 internal sealed class HttpLogger
 {

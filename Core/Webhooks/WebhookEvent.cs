@@ -1,6 +1,6 @@
-using Frankfurter.Core.Enum;
+using FrankfurterApi.Core.Enum;
 
-namespace Frankfurter.Core.Webhooks;
+namespace FrankfurterApi.Core.Webhooks;
 
 public abstract record WebhookEvent<TPayload>
 {

@@ -1,8 +1,8 @@
 <!-- Generated file — do not edit; regenerated with the SDK. -->
 
-# FrankfurterClient — operations
+# FrankfurterApiClient — operations
 
-Accessor: `client` · Source: `FrankfurterClient.cs` · 5 operations
+Accessor: `client` · Source: `FrankfurterApiClient.cs` · 5 operations
 
 **Type sources**: the file declaring each type an operation names (`RawError` excluded — see sdk-map.md).
 

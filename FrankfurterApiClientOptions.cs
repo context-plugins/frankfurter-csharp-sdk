@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using Frankfurter.Core.Configuration;
-using Frankfurter.Core.Hooks;
-using Frankfurter.Servers;
+using FrankfurterApi.Core.Configuration;
+using FrankfurterApi.Core.Hooks;
+using FrankfurterApi.Servers;
 
-namespace Frankfurter;
+namespace FrankfurterApi;
 
-public class FrankfurterClientOptions
+public class FrankfurterApiClientOptions
 {
     public ServerEnvironment Environment { get; set; } = ServerEnvironment.Default();
     public RetryOptions Retry { get; set; } = RetryOptions.Default();

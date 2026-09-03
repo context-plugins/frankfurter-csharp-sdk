@@ -1,7 +1,7 @@
 using System;
 using System.Net;
 
-namespace Frankfurter.Core.Configuration;
+namespace FrankfurterApi.Core.Configuration;
 
 public sealed record RetryAttempt
 {

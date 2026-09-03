@@ -1,4 +1,4 @@
-namespace Frankfurter.Core.Models;
+namespace FrankfurterApi.Core.Models;
 
 internal readonly record struct MultipartParam(
     string? Key,

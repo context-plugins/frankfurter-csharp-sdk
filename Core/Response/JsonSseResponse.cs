@@ -7,10 +7,10 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
-using Frankfurter.Core.Exceptions;
-using Frankfurter.Core.Extensions;
+using FrankfurterApi.Core.Exceptions;
+using FrankfurterApi.Core.Extensions;
 
-namespace Frankfurter.Core.Response;
+namespace FrankfurterApi.Core.Response;
 
 internal sealed class JsonSseResponse<TResponse> : IResponse<IAsyncEnumerable<TResponse>>
 {

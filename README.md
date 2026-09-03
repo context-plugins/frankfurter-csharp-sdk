@@ -1,8 +1,8 @@
-# Frankfurter
+# Frankfurter API
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url]
 
-The Frankfurter SDK for .NET provides access to the Frankfurter REST APIs from .NET applications.
+The Frankfurter API SDK for .NET provides access to the Frankfurter API REST APIs from .NET applications.
 
 > [!TIP]
 > **Looking for a specific signature, model, enum, or error type?** This SDK ships a generated,
@@ -19,7 +19,7 @@ Frankfurter is an open-source API for current and historical foreign exchange ra
 Add the .NET SDK as a project reference into your solution:
 
 ```bash
-dotnet add reference <path-to-sdk>/Frankfurter.csproj
+dotnet add reference <path-to-sdk>/FrankfurterApi.csproj
 ```
 
 ---
@@ -28,10 +28,10 @@ dotnet add reference <path-to-sdk>/Frankfurter.csproj
 
 ### Dependency Injection
 
-Register the client with `IServiceCollection` and resolve it from the container. The `HttpClient` is managed by `IHttpClientFactory`. Configure the client's behavior through [FrankfurterClientOptions](FrankfurterClientOptions.cs).
+Register the client with `IServiceCollection` and resolve it from the container. The `HttpClient` is managed by `IHttpClientFactory`. Configure the client's behavior through [FrankfurterApiClientOptions](FrankfurterApiClientOptions.cs).
 
 ```csharp
-services.AddFrankfurterClient(options =>
+services.AddFrankfurterApiClient(options =>
     {
         options.Environment = ServerEnvironment.Production;
         // TODO: configure more client options here
@@ -40,17 +40,17 @@ services.AddFrankfurterClient(options =>
 
 ### Direct Instantiation
 
-Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [FrankfurterClientOptions](FrankfurterClientOptions.cs).
+Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [FrankfurterApiClientOptions](FrankfurterApiClientOptions.cs).
 
 ```csharp
 var httpClient = new HttpClient();
 // TODO: configure more client options here
 var options =
-    new FrankfurterClientOptions
+    new FrankfurterApiClientOptions
     {
         Environment = ServerEnvironment.Production,
     };
-var client = new FrankfurterClient(httpClient, options);
+var client = new FrankfurterApiClient(httpClient, options);
 ```
 
 ---
@@ -88,7 +88,7 @@ The map and the [API Reference](api-reference.md) answer different questions, an
 ## Best Practices
 
 > [!TIP]
-> Use a **single `FrankfurterClient` instance** for the lifetime of your application and
+> Use a **single `FrankfurterApiClient` instance** for the lifetime of your application and
 > reuse it across all requests. Creating a new instance per request might exhaust the
 > connection pool.
 

@@ -1,11 +1,11 @@
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using Frankfurter.Core.ErrorResponse;
-using Frankfurter.Core.Models;
-using Frankfurter.Models;
+using FrankfurterApi.Core.ErrorResponse;
+using FrankfurterApi.Core.Models;
+using FrankfurterApi.Models;
 
-namespace Frankfurter.Errors;
+namespace FrankfurterApi.Errors;
 
 public sealed class GetCurrencyError : ApiError
 {

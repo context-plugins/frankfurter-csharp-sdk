@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 
-namespace Frankfurter.Core;
+namespace FrankfurterApi.Core;
 
 internal sealed class HttpStatusPolicy
 {

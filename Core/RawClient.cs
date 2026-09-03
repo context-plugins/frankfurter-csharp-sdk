@@ -6,18 +6,18 @@ using System.Threading;
 using System.Threading.Tasks;
 using Polly;
 using Polly.Timeout;
-using Frankfurter.Core.Authentication;
-using Frankfurter.Core.ErrorResponse;
-using Frankfurter.Core.Extensions;
-using Frankfurter.Core.Hooks;
-using Frankfurter.Core.Logging;
-using Frankfurter.Core.Models;
-using Frankfurter.Core.Pagination;
-using Frankfurter.Core.Pagination.States;
-using Frankfurter.Core.Request;
-using Frankfurter.Core.Response;
+using FrankfurterApi.Core.Authentication;
+using FrankfurterApi.Core.ErrorResponse;
+using FrankfurterApi.Core.Extensions;
+using FrankfurterApi.Core.Hooks;
+using FrankfurterApi.Core.Logging;
+using FrankfurterApi.Core.Models;
+using FrankfurterApi.Core.Pagination;
+using FrankfurterApi.Core.Pagination.States;
+using FrankfurterApi.Core.Request;
+using FrankfurterApi.Core.Response;
 
-namespace Frankfurter.Core;
+namespace FrankfurterApi.Core;
 
 internal sealed class RawClient
 {
