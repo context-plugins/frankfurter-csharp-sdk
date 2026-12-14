@@ -11,21 +11,14 @@ internal sealed class TemplateParamsFactory
 
     public TemplateParamsFactory(IReadOnlyCollection<TemplateParam> defaultParams) => _defaultParams = defaultParams;
 
-    public string Create(UrlTemplate urlTemplate, IReadOnlyCollection<TemplateParam> templateParams)
+    public string Create(string subUrlPath, IReadOnlyCollection<TemplateParam> templateParams)
     {
-        var baseUrl = ExpandTemplate(urlTemplate.BaseUrl, urlTemplate.Variables);
-        var path = ExpandTemplate(urlTemplate.Path, templateParams.Concat(_defaultParams));
-        return $"{baseUrl.TrimEnd('/')}/{path.TrimStart('/')}";
-    }
-
-    private static string ExpandTemplate(string template, IEnumerable<TemplateParam> parameters)
-    {
-        foreach (var (key, value) in parameters)
+        foreach (var (key, value) in templateParams.Concat(_defaultParams))
         {
             var replacement = string.Join(",", ParameterFlattener.Flatten(value).Select(Uri.EscapeDataString));
-            template = template.Replace($"{{{key}}}", replacement);
+            subUrlPath = subUrlPath.Replace($"{{{key}}}", replacement);
         }
 
-        return template;
+        return subUrlPath.TrimStart('/');
     }
 }

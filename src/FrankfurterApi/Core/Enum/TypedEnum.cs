@@ -15,7 +15,7 @@ internal interface IClosedEnum;
 /// </summary>
 /// <typeparam name="TValue">The underlying value type (e.g., string, int)</typeparam>
 /// <typeparam name="TEnum">The actual enum type inheriting from this class</typeparam>
-public abstract record TypedEnum<TValue, TEnum>
+public abstract class TypedEnum<TValue, TEnum> : IEquatable<TEnum?>
     where TEnum : TypedEnum<TValue, TEnum>
     where TValue : IEquatable<TValue>
 {
@@ -25,7 +25,8 @@ public abstract record TypedEnum<TValue, TEnum>
         typeof(TEnum)
             .GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly)
             .Where(f => f.FieldType == typeof(TEnum))
-            .Select(f => (TEnum)f.GetValue(null)!)
+            .Select(f => f.GetValue(null))
+            .OfType<TEnum>()
             .ToDictionary(e => e.Value, e => e));
 
     private static readonly Lazy<Func<TValue, TEnum>> Construct = new(() =>
@@ -50,7 +51,7 @@ public abstract record TypedEnum<TValue, TEnum>
     /// </summary>
     public TValue Value { get; }
 
-    protected TypedEnum(TValue value) => Value = value;
+    private protected TypedEnum(TValue value) => Value = value;
 
     internal static TEnum FromValueCore(TValue value)
     {
@@ -78,6 +79,18 @@ public abstract record TypedEnum<TValue, TEnum>
     public bool IsKnownValue() => KnownValues.Value.ContainsKey(Value);
 
     public bool Is(TValue value) => Value.Equals(value);
+
+    public bool Equals(TEnum? other) => other is not null && Value.Equals(other.Value);
+
+    public override bool Equals(object? obj) => obj is TEnum other && Equals(other);
+
+    public override int GetHashCode() => Value.GetHashCode();
+
+    public static bool operator ==(TypedEnum<TValue, TEnum>? left, TypedEnum<TValue, TEnum>? right) =>
+        left?.Equals(right) ?? right is null;
+
+    public static bool operator !=(TypedEnum<TValue, TEnum>? left, TypedEnum<TValue, TEnum>? right) =>
+        !(left == right);
 
     public static bool operator ==(TypedEnum<TValue, TEnum>? left, TValue? right) =>
         left is not null && right is not null && left.Value.Equals(right);

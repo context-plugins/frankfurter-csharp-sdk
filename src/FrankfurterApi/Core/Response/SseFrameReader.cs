@@ -14,18 +14,15 @@ namespace FrankfurterApi.Core.Response;
 
 internal static class SseFrameReader
 {
-    public static async IAsyncEnumerable<byte[]> EnumerateFrames(
+    public static async IAsyncEnumerable<SseFrame> EnumerateFrames(
         ResponseContext context,
         byte[]? sentinelBytes,
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         using (context.Response)
+        using (cancellationToken.Register(context.Response.Dispose))
         {
-#if NET6_0_OR_GREATER
             var stream = await context.Response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-#else
-            var stream = await context.Response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-#endif
 
             var parser = SseParser.Create(stream, static (_, data) => data.ToArray());
 
@@ -40,15 +37,16 @@ internal static class SseFrameReader
                     bool hasNext;
                     try
                     {
-                        if (context.StreamReadTimeout is not { } idleWindow || moveNext.IsCompleted)
+                        if (context.StreamReadTimeout == Timeout.InfiniteTimeSpan || moveNext.IsCompleted)
                         {
                             hasNext = await moveNext.ConfigureAwait(false);
                         }
                         else
                         {
+                            var idleWindow = context.StreamReadTimeout;
                             var moveNextTask = moveNext.AsTask();
                             using var timerCts = new CancellationTokenSource();
-                            var idleDelay = context.Clock.Delay(idleWindow, timerCts.Token);
+                            var idleDelay = Task.Delay(idleWindow, context.Clock, timerCts.Token);
 
                             var winner = await Task.WhenAny(moveNextTask, idleDelay).ConfigureAwait(false);
                             if (winner == idleDelay && !moveNextTask.IsCompleted)
@@ -73,23 +71,28 @@ internal static class SseFrameReader
                             hasNext = await moveNextTask.ConfigureAwait(false);
                         }
                     }
+                    catch (Exception ex) when (ex is not OperationCanceledException && cancellationToken.IsCancellationRequested)
+                    {
+                        throw new OperationCanceledException(cancellationToken);
+                    }
                     catch (Exception ex) when (ex is HttpRequestException or IOException)
                     {
-                        throw new SdkConnectionException($"{context.Call} could not read the response body: {ex.Message}", ex)
-                        {
-                            Method = context.Call.Method,
-                            RequestUri = context.Call.RequestUri,
-                        };
+                        throw new SdkConnectionException(context.Call,
+                            $"{context.Call} could not read the response body: {ex.Message}", ex);
                     }
 
                     if (!hasNext)
                         yield break;
 
-                    var data = enumerator.Current.Data;
-                    if (IsSentinel(data, sentinelBytes))
+                    var item = enumerator.Current;
+                    if (IsSentinel(item.Data, sentinelBytes))
                         yield break;
 
-                    yield return data;
+                    yield return new SseFrame
+                    {
+                        Event = item.EventType.Length == 0 ? SseParser.EventTypeDefault : item.EventType,
+                        Data = item.Data
+                    };
                 }
             }
         }

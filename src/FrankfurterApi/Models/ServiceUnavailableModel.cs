@@ -3,7 +3,7 @@ using FrankfurterApi.Core.Models;
 
 namespace FrankfurterApi.Models;
 
-public record ServiceUnavailable1
+public record ServiceUnavailableModel
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("message")]

@@ -1,5 +1,6 @@
 using System;
 using System.Net.Http;
+using FrankfurterApi.Core.Extensions;
 
 namespace FrankfurterApi.Core.Models;
 
@@ -7,17 +8,17 @@ internal readonly record struct ResponseContext(
     HttpResponseMessage Response,
     CallContext Call,
     TimeProvider Clock,
-    TimeSpan? StreamReadTimeout);
+    TimeSpan StreamReadTimeout);
 
 internal sealed class ResponseContextFactory
 {
     private readonly TimeProvider _clock;
-    private readonly TimeSpan? _streamReadTimeout;
+    private readonly TimeSpan _streamReadTimeout;
 
-    public ResponseContextFactory(TimeProvider clock, TimeSpan? streamReadTimeout)
+    public ResponseContextFactory(TimeProvider clock, TimeSpan streamReadTimeout)
     {
         _clock = clock;
-        _streamReadTimeout = streamReadTimeout;
+        _streamReadTimeout = streamReadTimeout.AsTimeout(nameof(ResponseContext.StreamReadTimeout));
     }
 
     public ResponseContext Create(HttpResponseMessage response, CallContext call) =>

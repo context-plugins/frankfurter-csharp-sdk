@@ -28,11 +28,14 @@ internal static partial class SdkLog
     [LoggerMessage(EventId = 1004, EventName = "RequestBody", Level = LogLevel.Trace, Message = "→ body ({ContentType}): {Body}")]
     public static partial void RequestBody(ILogger logger, string contentType, string body);
 
-    [LoggerMessage(EventId = 1006, EventName = "HttpRetrying", Level = LogLevel.Warning, Message = "HTTP {Method} {Url} retrying in {Delay} (attempt {Attempt}/{MaxRetries}): {Reason}")]
-    public static partial void HttpRetrying(ILogger logger, Exception? exception, string method, string url, TimeSpan delay, int attempt, int maxRetries, string reason);
+    [LoggerMessage(EventId = 1006, EventName = "HttpRetrying", Level = LogLevel.Warning, Message = "HTTP {Method} {Url} retrying in {Delay} (retry {Retry}/{MaxRetries}): {Reason}")]
+    public static partial void HttpRetrying(ILogger logger, Exception? exception, string method, string url, TimeSpan delay, int retry, int maxRetries, string reason);
 
     [LoggerMessage(EventId = 1007, EventName = "HttpFailed", Level = LogLevel.Error, Message = "HTTP {Method} {Url} failed after {ElapsedMs} ms")]
     public static partial void HttpFailed(ILogger logger, Exception exception, string method, string url, long elapsedMs);
+
+    [LoggerMessage(EventId = 1008, EventName = "HttpReauthenticating", Level = LogLevel.Warning, Message = "HTTP {Method} {Url} re-authenticating after 401 Unauthorized")]
+    public static partial void HttpReauthenticating(ILogger logger, string method, string url);
 
     internal sealed class HeadersLogValue : IReadOnlyList<KeyValuePair<string, object?>>
     {

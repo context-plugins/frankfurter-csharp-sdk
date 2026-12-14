@@ -22,7 +22,13 @@ Add the .NET SDK as a project reference into your solution:
 dotnet add reference <path-to-sdk>/src/FrankfurterApi/FrankfurterApi.csproj
 ```
 
-The project takes its build settings from the files around it, so reference it in place. Building from source needs the .NET 10 SDK (C# 14); the package itself targets netstandard2.0.
+The project takes its build settings from the files around it, so reference it in place. Building from source needs the .NET 10 SDK (C# 14).
+
+The package holds two builds. A .NET 10 or later application gets the `net10.0` build, which depends on `Microsoft.Bcl.AsyncInterfaces`, `Microsoft.Bcl.TimeProvider`, `Microsoft.Extensions.Http` and `Microsoft.Extensions.Logging.Abstractions`. Every other runtime gets the `netstandard2.0` build, among them .NET Framework 4.6.2 and later and .NET 8 and 9. Both builds have the same public API, and a library built against one build runs against the other: a .NET Standard 2.0 library that uses the SDK works in a .NET 10 application.
+
+On .NET Framework:
+
+- The SDK writes a number such as `99.99` as `99.99` in bodies, query values and headers. If you serialize an SDK model yourself, System.Text.Json writes 17 digits there (`99.989999999999995`). The value is the same; only the text is longer.
 
 The assembly embeds its PDB, so stack traces carry SDK file and line numbers.
 
@@ -50,7 +56,7 @@ APIMatic's delivery tools do not yet preserve `Directory.Build.targets` across r
 
 ### Dependency Injection
 
-Register the client with `IServiceCollection` and resolve it from the container. The `HttpClient` is managed by `IHttpClientFactory`. Configure the client's behavior through [FrankfurterApiClientOptions](src/FrankfurterApi/FrankfurterApiClientOptions.cs).
+Register the client with `IServiceCollection` and resolve it from the container. Configure the client's behavior through [FrankfurterApiClientOptions](src/FrankfurterApi/FrankfurterApiClientOptions.cs).
 
 ```csharp
 services.AddFrankfurterApiClient(options =>
@@ -60,15 +66,41 @@ services.AddFrankfurterApiClient(options =>
 });
 ```
 
+`AddFrankfurterApiClient` registers the client as a singleton over its own **named** `IHttpClientFactory` client and returns that registration's `IHttpClientBuilder`. Chain any `IHttpClientBuilder` extension onto it to customize the SDK's transport — handlers, proxies, client certificates — without touching the `HttpClient` any other part of your application uses. The client keeps its handler for the process lifetime, so refresh pooled connections there if your API's DNS changes:
+
+```csharp
+services.AddFrankfurterApiClient(options =>
+{
+    // TODO: configure the client options as above
+})
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+    {
+        PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+    });
+```
+
+The named client has no timeout of its own: `AddFrankfurterApiClient` sets its `HttpClient.Timeout` to `Timeout.InfiniteTimeSpan`, so `FrankfurterApiClientOptions.Timeout` is the only one. If you do want a transport timeout, chain `.ConfigureHttpClient(client => client.Timeout = …)` onto the returned builder.
+
+> **Note:** the SDK applies its own retry policy. If you add a resilience handler such as `AddStandardResilienceHandler()`, disable the SDK's retries with `options.Retry = RetryOptions.Disabled()` so attempts don't multiply.
+
 ### Direct Instantiation
 
 Create the client by passing an `HttpClient` you manage yourself. Configure the client's behavior through [FrankfurterApiClientOptions](src/FrankfurterApi/FrankfurterApiClientOptions.cs).
 
 ```csharp
-var httpClient = new HttpClient();
+var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
 var options = new FrankfurterApiClientOptions { Environment = ServerEnvironment.Production };
 var client = new FrankfurterApiClient(httpClient, options);
+```
+
+### First Call
+
+Whichever way you created it, call an operation on the client and await it; with dependency injection, take `FrankfurterApiClient` as a constructor parameter. The [API reference](api-reference.md) has a sample for every operation.
+
+```csharp
+var response = await client.GetCurrencies(new GetCurrenciesRequest { Providers = "ECB,TCMB" });
+// TODO: Handle 'response' of type IReadOnlyList<Currency>
 ```
 
 ---
@@ -79,7 +111,7 @@ For code examples and error responses, see [API Reference](api-reference.md).
 
 ## Enums
 
-Every enum the spec declares is a sealed record with one `public static readonly` member per value (`Expand.Providers`), a JSON converter, and a `Match` that makes handling exhaustive: one `on{Member}` arm per known value, then `otherwise`, which receives the raw wire value the server sent when it is one this SDK does not declare.
+Every enum the spec declares is a sealed class with one `public static readonly` member per value (`Expand.Providers`), a JSON converter, and a `Match` that makes handling exhaustive: one `on{Member}` arm per known value, then `otherwise`, which receives the raw wire value the server sent when it is one this SDK does not declare.
 
 ```csharp
 var label = received.Match(onProviders: () => "Providers", otherwise: raw => $"undeclared ({raw})");
@@ -117,6 +149,88 @@ The map and the [API Reference](api-reference.md) answer different questions, an
 | **[`sdk-map.md`](sdk-map.md) + [`map/`](map/)** | Traversing the SDK and working out its surface — locating the operation you need (this SDK exposes **5 operations**), its exact signature and request record, the shape and JSON wire names of the models it takes and returns, which error type it throws and how to read it, and the source file behind any of it. This is the index to consume the SDK from, and the one to reach for first. |
 | **[`api-reference.md`](api-reference.md)** | Usage guidance for a single operation once you know which one you want — a runnable code sample, a link to its request record, and the error responses it can return. |
 
+## Retries and Timeouts
+
+The SDK retries a failed request itself, with backoff, and bounds every attempt with a timeout. Both are set on `FrankfurterApiClientOptions`:
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `Timeout` | 100 s | Time **each attempt** may take to receive the response, not the time for the whole call |
+| `StreamReadTimeout` | 60 s | Longest wait between two events of a Server-Sent Events stream |
+| `Retry.MaxRetries` | 3 | Retries after the first attempt |
+| `Retry.Delay` | 1 s | Wait before the first retry |
+| `Retry.BackoffFactor` | 2 | Each wait is the previous one multiplied by this; `1` keeps it constant |
+| `Retry.MaxJitter` | 500 ms | Upper bound of the random time added to each wait |
+| `Retry.StatusCodesToRetry` | 408, 425, 429, 500, 502, 503, 504 | The statuses that are retried |
+| `Retry.IdempotentMethods` | `GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS` | The methods that are safe to repeat |
+
+```csharp
+var options = new FrankfurterApiClientOptions
+{
+    Timeout = TimeSpan.FromSeconds(30),
+    Retry = new RetryOptions { MaxRetries = 5, Delay = TimeSpan.FromSeconds(2) },
+};
+```
+
+What is retried:
+
+- Only a status in `StatusCodesToRetry` is retried. With an empty list no status is retried.
+- `408`, `425`, `429` and `503` are retried on every method, `POST` included. With these statuses the server says it did not process the request.
+- Every other status in the list, a network failure and a timed-out attempt are retried only on a method in `IdempotentMethods`, because the server may already have acted. The SDK sends an `Idempotency-Key` header with every non-GET call, a fresh value per call unless the operation's request record carries that header; if your API honours it, add `HttpMethod.Post` and `HttpMethod.Patch` to `IdempotentMethods`.
+- A request whose body cannot be sent twice (a file or stream upload) is never retried.
+
+Before retry *n* the SDK waits `Delay × BackoffFactor^(n−1)` plus the jitter, and never more than one minute. When the response carries a `Retry-After` header with a positive value, the SDK waits that long instead, again capped at one minute.
+
+`RetryOptions.Disabled()` turns retries off. A negative `MaxRetries`, `Delay` or `MaxJitter`, or a `BackoffFactor` below 1, throws `ArgumentOutOfRangeException` when the client is constructed.
+
+Timeouts:
+
+- `Timeout` applies to each attempt, so a call with three retries can take up to four timeouts plus the waits between them. A timed-out attempt on an idempotent method is retried; when no retry is left, the call throws `SdkTimeoutException`.
+- The clock of an attempt starts when the request is sent and stops when the whole response has been received, body included. A response that stalls part-way is a timed-out attempt, and one that breaks off part-way is a network failure; both are retried like any other. Set `Timeout` long enough for the largest response you expect.
+- A file download and a Server-Sent Events stream are handed to you while they arrive, so for them the clock stops when the response headers arrive; an error response is still received in full. After that, `StreamReadTimeout` bounds the wait for each event of a stream, and cancelling your `CancellationToken` ends the stream and releases its connection. A download's stream is yours to read, and no timeout applies to it: dispose the `BinaryContent` to abandon a read that hangs.
+- Getting a credential (an OAuth2 token request, a credential provider) and your hooks run outside that window. They are not timed, so a slow provider or hook is never reported as a timeout. Pass a `CancellationToken` to the call if one of them can hang.
+- `Timeout.InfiniteTimeSpan` removes the limit, for `Timeout` and for `StreamReadTimeout`. Zero or a negative value throws `ArgumentOutOfRangeException` when the client is constructed.
+- The `HttpClient.Timeout` of a client you construct yourself still applies and cuts an attempt short when it is the shorter of the two, so set it to `Timeout.InfiniteTimeSpan` as the Quick Start does; `AddFrankfurterApiClient` does that for its own client. When it does elapse, it is reported as `SdkTimeoutException` and the attempt is retried like any other timeout.
+- A timeout set on the handler, such as `SocketsHttpHandler.ConnectTimeout`, is reported as `SdkConnectionException` and retried like any other network failure when `HttpClient.Timeout` is infinite. Under a finite `HttpClient.Timeout` the runtime does not tell the two apart, so it is reported as `SdkTimeoutException` naming `HttpClient.Timeout`.
+
+### Per-request options
+
+Every operation takes an optional `RequestOptions`, after its request record when it has one. It changes these settings for that one call:
+
+| Property | Effect on the call |
+| --- | --- |
+| `Timeout` | Replaces `FrankfurterApiClientOptions.Timeout` for each attempt |
+| `MaxRetries` | Replaces `Retry.MaxRetries` |
+| `Headers` | Adds or replaces request headers; a `null` value removes a header |
+| `LogLevel` | Sets the level of the SDK's log lines for this call, in place of the client's header and body switches: a higher level suppresses lines, `Debug` adds the headers and `Trace` adds the request body, even when the client's `Logging` options leave them off |
+| `Hooks` | Hooks that run after the client-wide ones |
+
+```csharp
+using FrankfurterApi.Core;
+
+var requestOptions = new RequestOptions { Timeout = TimeSpan.FromSeconds(10), MaxRetries = 0 };
+```
+
+- Pass it as the `requestOptions` argument. A property left `null` uses the client's value.
+- `MaxRetries` may be higher than the client's value and works on a client built with `RetryOptions.Disabled()`. It never makes an upload that cannot be sent twice retry.
+- `Timeout` is per attempt, like the client's, and `Timeout.InfiniteTimeSpan` removes the limit for the call. A value longer than the `HttpClient.Timeout` of a client you constructed yourself is still cut by that client.
+- A zero or negative `Timeout`, or a negative `MaxRetries`, throws `ArgumentOutOfRangeException` from the call, before anything is sent.
+- On a paginated operation the options apply to every page request.
+
+### Observing retries
+
+The SDK logs each retry as a warning before the wait starts, as event 1006 (`HttpRetrying`):
+
+```text
+HTTP GET … retrying in 00:00:01.2140000 (retry 1/3): 503 ServiceUnavailable
+```
+
+- The entry carries `Method`, `Url`, `Delay`, `Retry`, `MaxRetries` and `Reason` as structured values. `Reason` is the status, or the exception type for a network failure or a timeout (`SdkConnectionException`, `SdkTimeoutException`), in which case the exception is attached to the entry.
+- Hooks run for every attempt, so `SdkHook.OnRequest` sees each request that is sent again and `SdkHook.OnResponse` each response that led to a retry.
+- There is no retry callback: `RetryOptions` holds only settings.
+
+---
+
 ## Error Handling
 
 Operations throw when the server answers with an error status. `TError` is the operation's error type from the spec — `RawError` (the status code plus the raw body) when the spec declares none.
@@ -134,12 +248,16 @@ catch (ApiException<GetCurrencyError> ex)
 {
     // "GET <server>/currency/{code} returned 404 (NotFound)."
     Console.Error.WriteLine(ex.Message);
-    if (ex.Error.TryGetNotFound1(out var notFound1))
+    if (ex.Error.TryGetNotFoundModel(out var notFoundModel))
     {
-        // TODO: handle 'notFound1' of type NotFound1
+        // TODO: handle 'notFoundModel' of type NotFoundModel
     }
 }
 ```
+
+`Match` on an error type is exhaustive: one `on{Arm}` arm per body the operation declares, each receiving the parsed body, and a last `otherwise` arm that receives the `RawError` (status code plus raw body) of a status the operation does not declare, such as a gateway's 502. An arm is a body, not a status: statuses that share a body share an arm, and the status itself is on `result.StatusCode` or `ex.StatusCode`. `TryGet{Arm}` reads one arm when that is all you need, as in the `catch` above; `TryGetRawError` is the accessor behind `otherwise`.
+
+Prefer named arguments, as with enums and unions: the arms are positional, in the order of their names, and a regenerated SDK whose operation gains or loses an error body changes the `Match` signature — a positional call site stops compiling or, if the assembly is not rebuilt, throws `MissingMethodException` at the first call. Treat an added or removed error body as a breaking change of that error type. A status added for a body the operation already declares changes nothing. Code that must survive regeneration untouched uses the `TryGet{Arm}` accessors instead.
 
 Everything the SDK raises for a call derives from `SdkException`, which carries the failed call's `Method` and `RequestUri`. Every message starts with that call, and the underlying cause is always `InnerException`.
 
@@ -147,9 +265,9 @@ Everything the SDK raises for a call derives from `SdkException`, which carries 
 | --- | --- | --- |
 | `ApiException<TError>` | The server answered with an error status | `Error`, plus `StatusCode`, `Headers` and `ContentType` from `ApiException` |
 | `ResponseDeserializationException` | A response body did not match the type the spec declares | `TargetType`, plus the `ApiException` members |
-| `SdkConnectionException` | The request could not be sent, or the response body could not be read |  |
+| `SdkConnectionException` | The request could not be sent, or the connection failed before the whole response was received |  |
 | `SdkTimeoutException` | An attempt, the transport, or a Server-Sent Events stream went silent (derives from `SdkConnectionException`) | `Timeout` |
-| `AuthSchemeException` | A credential could not be applied — for example the OAuth2 token endpoint refused it | `SchemeFailures` |
+| `AuthSchemeException` | A required credential is not configured, or could not be applied — for example the OAuth2 token endpoint refused it or did not answer | `SchemeFailures` |
 
 Catch from specific to general: `ApiException` means the server answered, `SdkConnectionException` means it did not, and `SdkException` is everything the SDK raises. Your own cancellation surfaces as the usual `OperationCanceledException`, never wrapped.
 
@@ -163,12 +281,12 @@ Catch from specific to general: `ApiException` means the server answered, `SdkCo
 > connection pool.
 
 > [!TIP]
-> Let the SDK own timeouts. `RetryOptions.Timeout` bounds **each attempt** (default 100 s)
-> and a timed-out attempt is retried under the configured retry policy before it surfaces as
-> `SdkTimeoutException`; `Retry-After` response headers are honored when the server sends them.
-> Set `HttpClient.Timeout` to `Timeout.InfiniteTimeSpan` (or comfortably above
-> `RetryOptions.Timeout`) so the transport does not race the SDK — a transport-level timeout
-> surfaces as the same `SdkTimeoutException` but cannot be retried.
+> Let the SDK own timeouts. `FrankfurterApiClientOptions.Timeout` bounds **each attempt** (default 100 s),
+> and a timed-out attempt is retried under the retry policy before it surfaces as
+> `SdkTimeoutException`. When you construct the `HttpClient` yourself, set its `Timeout` to
+> `Timeout.InfiniteTimeSpan` (or comfortably above the SDK's) so the transport does not race the
+> SDK; `AddFrankfurterApiClient` does that for its own client. See
+> [Retries and Timeouts](#retries-and-timeouts).
 
 > [!TIP]
 > The SDK reads time only through `FrankfurterApiClientOptions.TimeProvider` (default

@@ -3,6 +3,8 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using FrankfurterApi.Core;
+using FrankfurterApi.Core.Authentication;
+using FrankfurterApi.Core.Configuration;
 using FrankfurterApi.Core.ErrorResponse;
 using FrankfurterApi.Core.Exceptions;
 using FrankfurterApi.Core.Extensions;
@@ -30,7 +32,6 @@ public sealed class FrankfurterApiClient
         var queryParameterFactory = new QueryParameterFactory([]);
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
-        var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory = new HeadersFactory([
             new HeaderParam("User-Agent", "FrankfurterApiClient/2.1.1 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
@@ -39,16 +40,20 @@ public sealed class FrankfurterApiClient
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),
         ]);
-        var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry, options.TimeProvider);
-        var httpLogger = new HttpLogger(options.Logging, "FrankfurterApiClient", options.TimeProvider);
+        var retryPolicy = new RetryPolicy(options.Retry, options.TimeProvider);
+        var sendTimeout = SendTimeout.Create(options.Timeout, options.TimeProvider);
+        var httpLogger = new HttpLogger(
+            options.Logging.WithEnvironmentDefaults("FRANKFURTER_API_LOG"),
+            "FrankfurterApiClient",
+            options.TimeProvider);
         var responseContexts = new ResponseContextFactory(options.TimeProvider, options.StreamReadTimeout);
         _rawClient =
             new RawClient(
                 httpClient,
                 urlFactory,
-                httpStatusPolicy,
                 headersFactory,
-                resiliencePipelineFactory,
+                retryPolicy,
+                sendTimeout,
                 httpLogger,
                 options.Hooks,
                 responseContexts);
@@ -58,7 +63,7 @@ public sealed class FrankfurterApiClient
     /// Get available currencies
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Currency"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -77,7 +82,7 @@ public sealed class FrankfurterApiClient
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Currency>>(),
             RawErrorResponse.Instance,
-            [],
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -85,7 +90,7 @@ public sealed class FrankfurterApiClient
     /// Get a single currency
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CurrencyDetail"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCurrencyError"/> when the server returns an error response.</exception>
@@ -104,14 +109,14 @@ public sealed class FrankfurterApiClient
             EmptyBody.Instance,
             JsonResponse.Create<CurrencyDetail>(),
             GetCurrencyError.Response,
-            [],
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
     /// <summary>
     /// Get available data providers
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Provider"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -129,7 +134,7 @@ public sealed class FrankfurterApiClient
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Provider>>(),
             RawErrorResponse.Instance,
-            [],
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -137,7 +142,7 @@ public sealed class FrankfurterApiClient
     /// Get a single exchange rate pair
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Rate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRateError"/> when the server returns an error response.</exception>
@@ -156,7 +161,7 @@ public sealed class FrankfurterApiClient
             EmptyBody.Instance,
             JsonResponse.Create<Rate>(),
             GetRateError.Response,
-            [],
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 
@@ -164,7 +169,7 @@ public sealed class FrankfurterApiClient
     /// Get exchange rates
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Rate"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRatesError"/> when the server returns an error response.</exception>
@@ -192,7 +197,7 @@ public sealed class FrankfurterApiClient
             EmptyBody.Instance,
             JsonResponse.Create<IReadOnlyList<Rate>>(),
             GetRatesError.Response,
-            [],
+            AuthScheme.None,
             requestOptions,
             cancellationToken);
 }

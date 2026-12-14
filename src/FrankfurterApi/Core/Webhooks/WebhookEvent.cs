@@ -2,7 +2,7 @@ using FrankfurterApi.Core.Enum;
 
 namespace FrankfurterApi.Core.Webhooks;
 
-public abstract record WebhookEvent<TPayload>
+public abstract class WebhookEvent<TPayload>
 {
     internal WebhookEvent(TPayload payload)
     {
@@ -12,7 +12,7 @@ public abstract record WebhookEvent<TPayload>
     public TPayload Payload { get; }
 }
 
-public abstract record WebhookEvent<TType, TPayload> : WebhookEvent<TPayload>
+public abstract class WebhookEvent<TType, TPayload> : WebhookEvent<TPayload>
     where TType : StringEnum<TType>
 {
     internal WebhookEvent(TType type, TPayload payload) : base(payload)

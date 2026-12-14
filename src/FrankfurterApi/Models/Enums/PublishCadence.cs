@@ -8,7 +8,7 @@ namespace FrankfurterApi.Models.Enums;
 /// How often the provider publishes rates. Determines the unit of publishes_missed: a count of days, ISO weeks, or calendar months. Null for historical-only providers with no scheduled cadence.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PublishCadence>))]
-public sealed record PublishCadence : OpenStringEnum<PublishCadence>
+public sealed class PublishCadence : OpenStringEnum<PublishCadence>
 {
     private PublishCadence(string value) : base(value)
     {

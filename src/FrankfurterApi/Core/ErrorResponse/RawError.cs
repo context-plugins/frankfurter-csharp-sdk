@@ -11,6 +11,8 @@ namespace FrankfurterApi.Core.ErrorResponse;
 
 public sealed class RawError
 {
+    private static readonly JsonSerializerOptions SerializerOptions = new() { RespectNullableAnnotations = true };
+
     private readonly byte[] _content;
 
     public HttpStatusCode StatusCode { get; }
@@ -24,11 +26,7 @@ public sealed class RawError
     internal static async Task<RawError> Create(HttpResponseMessage response,
         CancellationToken cancellationToken)
     {
-#if NET6_0_OR_GREATER
         var content = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
-#else
-        var content = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
-#endif
         return new RawError(response.StatusCode, content);
     }
 
@@ -36,7 +34,7 @@ public sealed class RawError
 
     public string ReadAsString() => Encoding.UTF8.GetString(_content);
 
-    public T? ReadAsJson<T>() => JsonSerializer.Deserialize<T>(_content);
+    public T? ReadAsJson<T>() => JsonSerializer.Deserialize<T>(_content, SerializerOptions);
 }
 
 internal sealed class RawErrorResponse : IErrorResponse<RawError>

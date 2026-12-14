@@ -1,4 +1,5 @@
 using System;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using FrankfurterApi.Core.Exceptions;
@@ -12,20 +13,22 @@ internal sealed class PlainTextResponse<TResponse> : IResponse<TResponse>
 
     internal PlainTextResponse(Func<string, TResponse> map) => _map = map;
 
+    public HttpCompletionOption Completion => HttpCompletionOption.ResponseContentRead;
+
     public async ValueTask<TResponse> Map(ResponseContext context, CancellationToken cancellationToken)
     {
         using (context.Response)
         {
-#if NET6_0_OR_GREATER
             var responseString = await context.Response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-#else
-            var responseString = await context.Response.Content.ReadAsStringAsync().ConfigureAwait(false);
-#endif
             try
             {
                 return _map(responseString);
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch (Exception ex)
             {
                 throw ResponseDeserializationException.For(context, typeof(TResponse),
                     $"{context.Call} returned a body that could not be parsed as {typeof(TResponse).Name}.", ex);

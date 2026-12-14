@@ -1,3 +1,4 @@
+using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading;
 using System.Threading.Tasks;
@@ -13,13 +14,11 @@ internal sealed class BinaryResponse : IResponse<BinaryContent>
     {
     }
 
+    public HttpCompletionOption Completion => HttpCompletionOption.ResponseHeadersRead;
+
     public async ValueTask<BinaryContent> Map(ResponseContext context, CancellationToken cancellationToken)
     {
-#if NET6_0_OR_GREATER
         var responseStream = await context.Response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-#else
-        var responseStream = await context.Response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-#endif
         return new BinaryContent
         {
             Stream = responseStream,

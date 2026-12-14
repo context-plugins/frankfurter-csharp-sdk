@@ -5,7 +5,7 @@ using FrankfurterApi.Core.Enum;
 namespace FrankfurterApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Scope>))]
-public sealed record Scope : OpenStringEnum<Scope>
+public sealed class Scope : OpenStringEnum<Scope>
 {
     private Scope(string value) : base(value)
     {

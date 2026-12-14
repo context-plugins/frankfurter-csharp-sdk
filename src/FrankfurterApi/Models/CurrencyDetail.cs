@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Extensions;
 using FrankfurterApi.Core.Models;
 
 namespace FrankfurterApi.Models;
@@ -10,7 +12,11 @@ public record CurrencyDetail
     /// ISO 4217 currency code
     /// </summary>
     [JsonPropertyName("iso_code")]
-    public required string IsoCode { get; init; }
+    public required string IsoCode
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO 4217 numeric code
@@ -23,7 +29,11 @@ public record CurrencyDetail
     /// Full currency name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Currency symbol
@@ -48,4 +58,36 @@ public record CurrencyDetail
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CurrencyDetail? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return IsoCode.ValueEquals(other.IsoCode)
+            && IsoNumeric.ValueEquals(other.IsoNumeric)
+            && Name.ValueEquals(other.Name)
+            && Symbol.ValueEquals(other.Symbol)
+            && Providers.ValueEquals(other.Providers)
+            && Peg.ValueEquals(other.Peg)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(IsoCode);
+        hash.AddValue(IsoNumeric);
+        hash.AddValue(Name);
+        hash.AddValue(Symbol);
+        hash.AddValue(Providers);
+        hash.AddValue(Peg);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

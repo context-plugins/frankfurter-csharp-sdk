@@ -1,3 +1,4 @@
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using FrankfurterApi.Core.Models;
@@ -9,6 +10,8 @@ public sealed class VoidResponse : IResponse<VoidResponse>
     public static VoidResponse Instance { get; } = new();
 
     private VoidResponse() { }
+
+    HttpCompletionOption IResponse<VoidResponse>.Completion => HttpCompletionOption.ResponseContentRead;
 
     ValueTask<VoidResponse> IResponse<VoidResponse>.Map(ResponseContext context, CancellationToken cancellationToken)
     {

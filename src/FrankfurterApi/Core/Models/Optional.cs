@@ -1,4 +1,8 @@
+using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
+using FrankfurterApi.Core.Extensions;
 
 namespace FrankfurterApi.Core.Models;
 
@@ -18,11 +22,46 @@ internal readonly record struct Optional<TValue>
 
     public static Optional<TValue> Some(TValue value) => new(value, true);
 
-    public bool TryGetValue(out TValue value)
+    public bool TryGetValue([MaybeNullWhen(false)] out TValue value)
     {
-        value = _value!;
+        value = _value;
         return _hasValue;
     }
 
     private string GetDebuggerDisplay() => _hasValue ? $"Some({_value})" : "None";
+}
+
+internal readonly struct UnknownArm(JsonElement value) : IEquatable<UnknownArm>
+{
+    public JsonElement Value { get; } = value.Clone();
+
+    public bool Equals(UnknownArm other) => Value.ValueEquals(other.Value);
+
+    public override bool Equals(object? obj) => obj is UnknownArm other && Equals(other);
+
+    public override int GetHashCode() => Value.GetDeepHashCode();
+
+    public override string ToString() => Value.ToString();
+}
+
+internal static class UnknownArmExtensions
+{
+    extension(Optional<UnknownArm> optional)
+    {
+        public bool TryGetValue(out JsonElement value)
+        {
+            var found = optional.TryGetValue(out var arm);
+            value = arm.Value;
+            return found;
+        }
+    }
+
+    extension(UnknownArm)
+    {
+        public static JsonElement Capture(ref Utf8JsonReader reader)
+        {
+            using var doc = JsonDocument.ParseValue(ref reader);
+            return doc.RootElement.Clone();
+        }
+    }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -22,12 +23,11 @@ internal sealed class HttpLogger
 
     public HttpLogger(LoggingOptions options, string clientName, TimeProvider clock)
     {
-        var resolved = LoggingEnvironment.Resolve(options, clientName);
-        _redaction = new Redaction(resolved);
-        _logRequestHeaders = resolved.LogRequestHeaders;
-        _logRequestBody = resolved.LogRequestBody;
-        _logResponseHeaders = resolved.LogResponseHeaders;
-        _logger = (resolved.LoggerFactory ?? NullLoggerFactory.Instance).CreateLogger($"{clientName}.Http");
+        _redaction = new Redaction(options);
+        _logRequestHeaders = options.LogRequestHeaders;
+        _logRequestBody = options.LogRequestBody;
+        _logResponseHeaders = options.LogResponseHeaders;
+        _logger = (options.LoggerFactory ?? NullLoggerFactory.Instance).CreateLogger($"{clientName}.Http");
         _clock = clock;
     }
 
@@ -94,7 +94,7 @@ internal sealed class HttpLogger
                 {
                     await content.LoadIntoBufferAsync().ConfigureAwait(false);
                     var body = await content.ReadAsStringAsync().ConfigureAwait(false);
-                    SdkLog.RequestBody(_logger, contentType!, _redaction.Body(contentType, body));
+                    SdkLog.RequestBody(_logger, contentType, _redaction.Body(contentType, body));
                 }
             }
 
@@ -111,13 +111,19 @@ internal sealed class HttpLogger
                 SdkLog.ResponseHeaders(_logger, _redaction.Headers(response.AllHeaders()));
         }
 
-        public void Retrying(int attempt, int maxRetries, TimeSpan delay, RetryReason reason)
+        public void Retrying(int retry, int maxRetries, TimeSpan delay, RetryReason reason)
         {
             if (!_plan.Warning)
                 return;
 
             var (text, exception) = Describe(reason);
-            SdkLog.HttpRetrying(_logger, exception, _method, _url, delay, attempt, maxRetries, text);
+            SdkLog.HttpRetrying(_logger, exception, _method, _url, delay, retry, maxRetries, text);
+        }
+
+        public void Reauthenticating()
+        {
+            if (_plan.Warning)
+                SdkLog.HttpReauthenticating(_logger, _method, _url);
         }
 
         public void Failed(Exception exception)
@@ -174,7 +180,7 @@ internal sealed class HttpLogger
             IEnumerable<(string Name, IEnumerable<string> Values)> headers) =>
             [.. headers.Select(h => (h.Name, Header(h.Name, string.Join(", ", h.Values))))];
 
-        public bool IsLoggable(string? contentType)
+        public bool IsLoggable([NotNullWhen(true)] string? contentType)
         {
             var mediaType = MediaTypeOf(contentType);
             return mediaType is not [] && _loggableContentTypes.Any(prefix =>
@@ -277,7 +283,7 @@ file static class HttpMessageExtensions
     extension(HttpResponseMessage response)
     {
         public IEnumerable<(string Name, IEnumerable<string> Values)> AllHeaders() =>
-            Combine(response.Headers, response.Content?.Headers);
+            Combine(response.Headers, response.Content.Headers);
     }
 
     private static IEnumerable<(string Name, IEnumerable<string> Values)> Combine(

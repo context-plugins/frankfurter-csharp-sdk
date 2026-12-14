@@ -1,16 +1,11 @@
 using System;
 using System.IO;
 using System.Net.Http.Headers;
-#if NET6_0_OR_GREATER
 using System.Threading.Tasks;
-#endif
 
 namespace FrankfurterApi.Core.Models;
 
-public sealed class BinaryContent : IDisposable
-#if NET6_0_OR_GREATER
-        , IAsyncDisposable
-#endif
+public sealed class BinaryContent : IDisposable, IAsyncDisposable
 {
     public required Stream Stream { get; init; }
     public required string? FileName { get; init; }
@@ -18,10 +13,8 @@ public sealed class BinaryContent : IDisposable
 
     public void Dispose() => Stream.Dispose();
 
-#if NET6_0_OR_GREATER
     /// <inheritdoc/>
     public async ValueTask DisposeAsync() => await Stream.DisposeAsync().ConfigureAwait(false);
-#endif
 
     public static implicit operator BinaryContent(Stream stream) =>
         new()

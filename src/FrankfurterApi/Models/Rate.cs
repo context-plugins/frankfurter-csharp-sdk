@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Extensions;
 using FrankfurterApi.Core.Models;
 using FrankfurterApi.Core.Validation.Attributes;
 
@@ -18,13 +19,21 @@ public record Rate
     /// Base currency code
     /// </summary>
     [JsonPropertyName("base")]
-    public required string Base { get; init; }
+    public required string Base
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Quote currency code
     /// </summary>
     [JsonPropertyName("quote")]
-    public required string Quote { get; init; }
+    public required string Quote
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exchange rate value
@@ -38,8 +47,38 @@ public record Rate
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("providers")]
-    public IReadOnlyList<Provider2>? Providers { get; init; }
+    public IReadOnlyList<ProviderRate>? Providers { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Rate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Date.ValueEquals(other.Date)
+            && Base.ValueEquals(other.Base)
+            && Quote.ValueEquals(other.Quote)
+            && RateValue.ValueEquals(other.RateValue)
+            && Providers.ValueEquals(other.Providers)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Date);
+        hash.AddValue(Base);
+        hash.AddValue(Quote);
+        hash.AddValue(RateValue);
+        hash.AddValue(Providers);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

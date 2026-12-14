@@ -39,7 +39,7 @@ internal sealed class OAuth2AuthorizationCodeStrategy
             (authorizationUrl, tokenUrl, rawClient, uriFactory, authHeaders, authBodyParams);
 
     public async Task<OAuthTokenRefreshable> GetToken(
-        OAuth2AuthorizationCodeCredentials credentials, CancellationToken ct)
+        OAuth2AuthorizationCodeCredentials credentials, string? scope, CancellationToken ct)
     {
         if (credentials.PromptForAuthorizationCode is null)
             throw new InvalidOperationException(
@@ -52,7 +52,7 @@ internal sealed class OAuth2AuthorizationCodeStrategy
 
         var pkce = credentials.Pkce is { } method ? GeneratePkce(method) : null;
         var authUrl = _uriFactory.Create(
-            _authorizationUrl, BuildAuthorizationQueryParams(credentials, pkce), []).AbsoluteUri;
+            _authorizationUrl, BuildAuthorizationQueryParams(credentials, scope, pkce), []).AbsoluteUri;
         var code = await credentials.PromptForAuthorizationCode(authUrl, ct).ConfigureAwait(false);
 
         return await _rawClient.Execute(
@@ -68,7 +68,7 @@ internal sealed class OAuth2AuthorizationCodeStrategy
             ]),
             JsonResponse.Create<OAuthTokenRefreshable>(),
             RawErrorResponse.Instance, 
-            [],
+            AuthScheme.None,
             null,
             ct).ConfigureAwait(false);
     }
@@ -90,7 +90,7 @@ internal sealed class OAuth2AuthorizationCodeStrategy
             ]),
             JsonResponse.Create<OAuthTokenRefreshable>(),
             RawErrorResponse.Instance, 
-            [], 
+            AuthScheme.None,
             null,
             ct).ConfigureAwait(false);
 
@@ -116,7 +116,7 @@ internal sealed class OAuth2AuthorizationCodeStrategy
         [new("client_id", clientId), new("client_secret", clientSecret)];
 
     private static IReadOnlyCollection<Param> BuildAuthorizationQueryParams(
-        OAuth2AuthorizationCodeCredentials credentials, PkceValues? pkce)
+        OAuth2AuthorizationCodeCredentials credentials, string? scope, PkceValues? pkce)
     {
         List<Param> queryParams =
         [
@@ -124,14 +124,14 @@ internal sealed class OAuth2AuthorizationCodeStrategy
             new("client_id", credentials.ClientId),
             new("redirect_uri", credentials.RedirectUri),
         ];
-        if (credentials.Scope is { Length: > 0 })
-            queryParams.Add(new Param("scope", credentials.Scope));
+        if (scope is not null)
+            queryParams.Add(new Param("scope", scope));
         if (credentials.State is { Length: > 0 })
             queryParams.Add(new Param("state", credentials.State));
         if (pkce is not null)
         {
             queryParams.Add(new Param("code_challenge", pkce.Challenge));
-            queryParams.Add(new Param("code_challenge_method", pkce.Method.Value));
+            queryParams.Add(new Param("code_challenge_method", pkce.Method));
         }
         return queryParams;
     }
@@ -142,9 +142,12 @@ internal sealed class OAuth2AuthorizationCodeStrategy
         using var rng = RandomNumberGenerator.Create();
         rng.GetBytes(bytes);
         var verifier = Base64UrlEncode(bytes);
-        var challenge = method.Match(
-            onS256: () => Base64UrlEncode(Sha256Hash(Encoding.ASCII.GetBytes(verifier))),
-            onPlain: () => verifier);
+        var challenge = method switch
+        {
+            PkceMethod.S256 => Base64UrlEncode(Sha256Hash(Encoding.ASCII.GetBytes(verifier))),
+            PkceMethod.Plain => verifier,
+            _ => throw new ArgumentOutOfRangeException(nameof(method), method, $"{nameof(PkceMethod)} holds no known value."),
+        };
         return new PkceValues(verifier, challenge, method);
     }
 

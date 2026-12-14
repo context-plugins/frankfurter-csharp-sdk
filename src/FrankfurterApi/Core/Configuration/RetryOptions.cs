@@ -7,43 +7,33 @@ namespace FrankfurterApi.Core.Configuration;
 
 public record RetryOptions
 {
-    public required IReadOnlyList<HttpStatusCode> StatusCodesToRetry { get; init; }
-    public required IReadOnlyList<HttpMethod> HttpMethodsToRetry { get; init; }
-    public required int MaxRetries { get; init; }
-    public required TimeSpan Delay { get; init; }
+    public IReadOnlyList<HttpStatusCode> StatusCodesToRetry { get; init; } =
+    [
+        HttpStatusCode.RequestTimeout,
+        (HttpStatusCode)425,
+        (HttpStatusCode)429, // HttpStatusCode.TooManyRequests
+        HttpStatusCode.InternalServerError,
+        HttpStatusCode.BadGateway,
+        HttpStatusCode.ServiceUnavailable,
+        HttpStatusCode.GatewayTimeout
+    ];
 
-    public required TimeSpan? Timeout { get; init; }
-    public required int BackOffFactor { get; init; }
-    public required bool UseExponentialBackoff { get; init; }
-    public required TimeSpan MaxJitter { get; init; }
-    public required Action<RetryAttempt>? OnRetry { get; init; }
+    public IReadOnlyList<HttpMethod> IdempotentMethods { get; init; } =
+    [
+        HttpMethod.Get,
+        HttpMethod.Head,
+        HttpMethod.Put,
+        HttpMethod.Delete,
+        HttpMethod.Options
+    ];
 
-    public static RetryOptions Default() => new()
-    {
-        StatusCodesToRetry =
-        [
-            HttpStatusCode.RequestTimeout,
-            (HttpStatusCode)429, // HttpStatusCode.TooManyRequests
-            HttpStatusCode.InternalServerError,
-            HttpStatusCode.BadGateway,
-            HttpStatusCode.ServiceUnavailable,
-            HttpStatusCode.GatewayTimeout
-        ],
-        HttpMethodsToRetry =
-        [
-            HttpMethod.Get,
-            HttpMethod.Head,
-            HttpMethod.Put,
-            HttpMethod.Options
-        ],
-        MaxRetries = 3,
-        Delay = TimeSpan.FromSeconds(1),
-        BackOffFactor = 2,
-        UseExponentialBackoff = true,
-        MaxJitter = TimeSpan.FromMilliseconds(500),
-        OnRetry = null,
-        Timeout = TimeSpan.FromSeconds(100)
-    };
-    
-    public static RetryOptions Disabled() => Default() with { MaxRetries = 0 };
+    public int MaxRetries { get; init; } = 3;
+
+    public TimeSpan Delay { get; init; } = TimeSpan.FromSeconds(1);
+
+    public double BackoffFactor { get; init; } = 2;
+
+    public TimeSpan MaxJitter { get; init; } = TimeSpan.FromMilliseconds(500);
+
+    public static RetryOptions Disabled() => new() { MaxRetries = 0 };
 }

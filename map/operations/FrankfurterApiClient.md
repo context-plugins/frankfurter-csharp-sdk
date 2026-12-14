@@ -25,14 +25,14 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
   - required: `Code`
 - **Returns**: `CurrencyDetail`
 - **Error**: `ApiException<GetCurrencyError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNotFound1(out NotFound1)` [404] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNotFoundModel([NotNullWhen(true)] out NotFoundModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetCurrencyRequest` | `src/FrankfurterApi/Requests/GetCurrencyRequest.cs` |
 | `CurrencyDetail` | `src/FrankfurterApi/Models/CurrencyDetail.cs` |
 | `GetCurrencyError` | `src/FrankfurterApi/Errors/GetCurrencyError.cs` |
-| `NotFound1` | `src/FrankfurterApi/Models/NotFound1.cs` |
+| `NotFoundModel` | `src/FrankfurterApi/Models/NotFoundModel.cs` |
 
 ### GetProviders
 
@@ -51,16 +51,16 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
 - **Query params (wire ← C#)**: `date` ← `Date`, `providers` ← `Providers`
 - **Returns**: `Rate`
 - **Error**: `ApiException<GetRateError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNotFound1(out NotFound1)` [404] · `TryGetUnprocessableEntity1(out UnprocessableEntity1)` [422] · `TryGetServiceUnavailable1(out ServiceUnavailable1)` [503] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNotFoundModel([NotNullWhen(true)] out NotFoundModel? value)` [404] · `TryGetUnprocessableEntityModel([NotNullWhen(true)] out UnprocessableEntityModel? value)` [422] · `TryGetServiceUnavailableModel([NotNullWhen(true)] out ServiceUnavailableModel? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetRateRequest` | `src/FrankfurterApi/Requests/GetRateRequest.cs` |
 | `Rate` | `src/FrankfurterApi/Models/Rate.cs` |
 | `GetRateError` | `src/FrankfurterApi/Errors/GetRateError.cs` |
-| `NotFound1` | `src/FrankfurterApi/Models/NotFound1.cs` |
-| `UnprocessableEntity1` | `src/FrankfurterApi/Models/UnprocessableEntity1.cs` |
-| `ServiceUnavailable1` | `src/FrankfurterApi/Models/ServiceUnavailable1.cs` |
+| `NotFoundModel` | `src/FrankfurterApi/Models/NotFoundModel.cs` |
+| `UnprocessableEntityModel` | `src/FrankfurterApi/Models/UnprocessableEntityModel.cs` |
+| `ServiceUnavailableModel` | `src/FrankfurterApi/Models/ServiceUnavailableModel.cs` |
 
 ### GetRates
 
@@ -68,7 +68,7 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
 - **Query params (wire ← C#)**: `date` ← `Date`, `from` ← `From`, `to` ← `To`, `base` ← `Base`, `quotes` ← `Quotes`, `providers` ← `Providers`, `group` ← `Group`, `expand` ← `Expand`
 - **Returns**: `IReadOnlyList<Rate>`
 - **Error**: `ApiException<GetRatesError>` — **Case A (typed)**
-- **Error accessors**: `TryGetNotFound1(out NotFound1)` [404] · `TryGetUnprocessableEntity1(out UnprocessableEntity1)` [422] · `TryGetServiceUnavailable1(out ServiceUnavailable1)` [503] · `TryGetRawError(out RawError)` [fallback]
+- **Error accessors**: `TryGetNotFoundModel([NotNullWhen(true)] out NotFoundModel? value)` [404] · `TryGetUnprocessableEntityModel([NotNullWhen(true)] out UnprocessableEntityModel? value)` [422] · `TryGetServiceUnavailableModel([NotNullWhen(true)] out ServiceUnavailableModel? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -77,7 +77,7 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
 | `Expand` | `src/FrankfurterApi/Models/Enums/Expand.cs` |
 | `Rate` | `src/FrankfurterApi/Models/Rate.cs` |
 | `GetRatesError` | `src/FrankfurterApi/Errors/GetRatesError.cs` |
-| `NotFound1` | `src/FrankfurterApi/Models/NotFound1.cs` |
-| `UnprocessableEntity1` | `src/FrankfurterApi/Models/UnprocessableEntity1.cs` |
-| `ServiceUnavailable1` | `src/FrankfurterApi/Models/ServiceUnavailable1.cs` |
+| `NotFoundModel` | `src/FrankfurterApi/Models/NotFoundModel.cs` |
+| `UnprocessableEntityModel` | `src/FrankfurterApi/Models/UnprocessableEntityModel.cs` |
+| `ServiceUnavailableModel` | `src/FrankfurterApi/Models/ServiceUnavailableModel.cs` |
 

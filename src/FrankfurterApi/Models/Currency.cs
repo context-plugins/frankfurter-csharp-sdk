@@ -10,7 +10,11 @@ public record Currency
     /// ISO 4217 currency code
     /// </summary>
     [JsonPropertyName("iso_code")]
-    public required string IsoCode { get; init; }
+    public required string IsoCode
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO 4217 numeric code
@@ -23,7 +27,11 @@ public record Currency
     /// Full currency name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Currency symbol

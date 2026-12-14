@@ -12,23 +12,23 @@ internal sealed class ApiRequest
     public IReadOnlyCollection<Param> QueryParameters { get; }
     public IReadOnlyCollection<HeaderParam> HeaderParameters { get; }
     public HttpMethod HttpMethod { get; }
-    public IRequest Request { get; }
-    public IReadOnlyList<IAuthScheme> AuthPolicies { get; }
+    public IRequest Body { get; }
+    public IAuthScheme Auth { get; }
 
     public ApiRequest(UrlTemplate urlTemplate,
         IReadOnlyCollection<TemplateParam> templateParameters,
         IReadOnlyCollection<Param> queryParameters,
         IReadOnlyCollection<HeaderParam> headerParameters,
         HttpMethod httpMethod,
-        IRequest request,
-        IReadOnlyList<IAuthScheme> authPolicies)
+        IRequest body,
+        IAuthScheme auth)
     {
         UrlTemplate = urlTemplate;
         TemplateParameters = templateParameters;
         QueryParameters = queryParameters;
         HeaderParameters = headerParameters;
         HttpMethod = httpMethod;
-        Request = request;
-        AuthPolicies = authPolicies;
+        Body = body;
+        Auth = auth;
     }
 }

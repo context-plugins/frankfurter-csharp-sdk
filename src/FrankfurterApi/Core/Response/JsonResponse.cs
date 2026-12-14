@@ -1,3 +1,4 @@
+using System.Net.Http;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading;
@@ -12,17 +13,15 @@ internal sealed class JsonResponse<TResponse> : IResponse<TResponse>
 {
     private readonly JsonSerializerOptions _options;
 
-    public JsonResponse(JsonConverter? jsonConverter) => _options = jsonConverter.ToWebOptions();
+    public JsonResponse(JsonConverter? jsonConverter) => _options = jsonConverter.ToWebReadOptions();
+
+    public HttpCompletionOption Completion => HttpCompletionOption.ResponseContentRead;
 
     public async ValueTask<TResponse> Map(ResponseContext context, CancellationToken cancellationToken)
     {
         using (context.Response)
         {
-#if NET6_0_OR_GREATER
             var responseStream = await context.Response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-#else
-            var responseStream = await context.Response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-#endif
             try
             {
                 return (await JsonSerializer.DeserializeAsync<TResponse>(responseStream, _options, cancellationToken)

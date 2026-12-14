@@ -3,7 +3,7 @@ using FrankfurterApi.Core.Models;
 
 namespace FrankfurterApi.Models;
 
-public record UnprocessableEntity1
+public record NotFoundModel
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("message")]

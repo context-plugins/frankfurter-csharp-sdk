@@ -5,7 +5,7 @@ using FrankfurterApi.Core.Enum;
 namespace FrankfurterApi.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Group>))]
-public sealed record Group : OpenStringEnum<Group>
+public sealed class Group : OpenStringEnum<Group>
 {
     private Group(string value) : base(value)
     {

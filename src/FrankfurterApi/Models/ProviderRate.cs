@@ -5,13 +5,17 @@ using FrankfurterApi.Core.Validation.Attributes;
 
 namespace FrankfurterApi.Models;
 
-public record Provider2
+public record ProviderRate
 {
     /// <summary>
     /// Provider key
     /// </summary>
     [JsonPropertyName("key")]
-    public required string Key { get; init; }
+    public required string Key
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider observation date used for this entry

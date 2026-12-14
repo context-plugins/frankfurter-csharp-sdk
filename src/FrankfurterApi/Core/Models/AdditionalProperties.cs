@@ -8,7 +8,7 @@ using FrankfurterApi.Core.Extensions;
 
 namespace FrankfurterApi.Core.Models;
 
-public sealed class AdditionalProperties : IDictionary<string, JsonElement>, IEquatable<AdditionalProperties>
+public sealed class AdditionalProperties : IDictionary<string, JsonElement>, IEquatable<AdditionalProperties?>
 {
     private readonly Dictionary<string, JsonElement> _data = [];
 
@@ -25,13 +25,13 @@ public sealed class AdditionalProperties : IDictionary<string, JsonElement>, IEq
     }
 
     public void Set(string key, object? value) =>
-        _data[key] = JsonSerializer.SerializeToElement(value, JsonSerializerOptions.Web);
+        _data[key] = JsonSerializer.SerializeToElement(value, JsonSerializerOptions.WebWrite);
 
     public bool TryGetValue<T>(string key, [NotNullWhen(true)] out T? value)
     {
         value = default;
         return _data.TryGetValue(key, out var element) &&
-               JsonSerializer.TryDeserialize(element, JsonSerializerOptions.Web, out value);
+               JsonSerializer.TryDeserialize(element, JsonSerializerOptions.WebRead, out value);
     }
 
     public bool TryGetElement(string key, out JsonElement element) => _data.TryGetValue(key, out element);
@@ -94,7 +94,7 @@ public sealed class AdditionalProperties : IDictionary<string, JsonElement>, IEq
     IEnumerator IEnumerable.GetEnumerator() => _data.GetEnumerator();
 }
 
-public sealed class AdditionalProperties<TValue> : IDictionary<string, JsonElement>, IEquatable<AdditionalProperties<TValue>>
+public sealed class AdditionalProperties<TValue> : IDictionary<string, JsonElement>, IEquatable<AdditionalProperties<TValue>?>
 {
     private readonly Dictionary<string, JsonElement> _data = [];
 
@@ -114,7 +114,7 @@ public sealed class AdditionalProperties<TValue> : IDictionary<string, JsonEleme
     public TValue this[string key]
     {
         get => _data[key].ReadRequired<TValue>(key);
-        set => _data[key] = JsonSerializer.SerializeToElement(value, JsonSerializerOptions.Web);
+        set => _data[key] = JsonSerializer.SerializeToElement(value, JsonSerializerOptions.WebWrite);
     }
 
     public void Set(string key, TValue value) => this[key] = value;
@@ -123,7 +123,7 @@ public sealed class AdditionalProperties<TValue> : IDictionary<string, JsonEleme
     {
         value = default;
         return _data.TryGetValue(key, out var element) &&
-               JsonSerializer.TryDeserialize(element, JsonSerializerOptions.Web, out value);
+               JsonSerializer.TryDeserialize(element, JsonSerializerOptions.WebRead, out value);
     }
 
     public bool TryGetElement(string key, out JsonElement element) => _data.TryGetValue(key, out element);
@@ -199,9 +199,10 @@ file static class JsonElementExtensions
 
         public int DeepHashCode()
         {
-            var hash = data.Count;
-            foreach (var key in data.Keys)
-                hash ^= StringComparer.Ordinal.GetHashCode(key);
+            var hash = 0;
+            foreach (var pair in data)
+                hash = unchecked(hash + HashCode.Combine(pair.Key, pair.Value.GetDeepHashCode()));
+
             return hash;
         }
 
@@ -218,7 +219,7 @@ file static class JsonElementExtensions
                 : throw new ArgumentException("Additional property values cannot be an undefined JsonElement.", paramName);
 
         public T ReadRequired<T>(string key) =>
-            element.Deserialize<T>(JsonSerializerOptions.Web)
+            element.Deserialize<T>(JsonSerializerOptions.WebRead)
             ?? throw new JsonException($"Additional property '{key}' is null.");
     }
 }

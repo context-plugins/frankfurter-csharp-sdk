@@ -12,6 +12,9 @@ internal static class DateTimeOffsetExtensions
     private const string DateFormat = "yyyy-MM-dd";
     private const DateTimeStyles Styles = DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal;
 
+    private const long MinUnixSeconds = -62135596800;
+    private const long MaxUnixSeconds = 253402300799;
+
     extension(DateTimeOffset)
     {
         public static DateTimeOffset FromRfc1123(string dateString) =>
@@ -27,6 +30,27 @@ internal static class DateTimeOffsetExtensions
 
         public static DateTimeOffset FromDate(string dateString) =>
             DateTimeOffset.ParseExact(dateString, DateFormat, CultureInfo.InvariantCulture, Styles);
+
+        public static bool TryFromRfc1123(string dateString, out DateTimeOffset value) =>
+            DateTimeOffset.TryParseExact(dateString, Rfc1123Format, CultureInfo.InvariantCulture, Styles, out value);
+
+        public static bool TryFromIso8601(string dateString, out DateTimeOffset value) =>
+            DateTimeOffset.TryParse(dateString, CultureInfo.InvariantCulture, Styles, out value);
+
+        public static bool TryFromDate(string dateString, out DateTimeOffset value) =>
+            DateTimeOffset.TryParseExact(dateString, DateFormat, CultureInfo.InvariantCulture, Styles, out value);
+
+        public static bool TryFromUnixTimeSeconds(long seconds, out DateTimeOffset value)
+        {
+            if (seconds < MinUnixSeconds || seconds > MaxUnixSeconds)
+            {
+                value = default;
+                return false;
+            }
+
+            value = DateTimeOffset.FromUnixTimeSeconds(seconds);
+            return true;
+        }
     }
 
     extension(DateTimeOffset dateTimeOffset)

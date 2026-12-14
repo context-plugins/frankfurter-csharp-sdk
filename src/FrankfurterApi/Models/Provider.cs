@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using FrankfurterApi.Core.Extensions;
 using FrankfurterApi.Core.Models;
 using FrankfurterApi.Core.Validation;
 using FrankfurterApi.Core.Validation.Attributes;
@@ -14,13 +15,21 @@ public record Provider
     /// Provider identifier
     /// </summary>
     [JsonPropertyName("key")]
-    public required string Key { get; init; }
+    public required string Key
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Full provider name
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO 3166-1 alpha-2 country code
@@ -92,8 +101,56 @@ public record Provider
     /// Currency codes covered by this provider
     /// </summary>
     [JsonPropertyName("currencies")]
-    public required IReadOnlyList<string> Currencies { get; init; }
+    public required IReadOnlyList<string> Currencies
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Provider? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Key.ValueEquals(other.Key)
+            && Name.ValueEquals(other.Name)
+            && CountryCode.ValueEquals(other.CountryCode)
+            && RateType.ValueEquals(other.RateType)
+            && PivotCurrency.ValueEquals(other.PivotCurrency)
+            && DataUrl.ValueEquals(other.DataUrl)
+            && TermsUrl.ValueEquals(other.TermsUrl)
+            && StartDate.ValueEquals(other.StartDate)
+            && EndDate.ValueEquals(other.EndDate)
+            && PublishCadence.ValueEquals(other.PublishCadence)
+            && PublishesMissed.ValueEquals(other.PublishesMissed)
+            && Currencies.ValueEquals(other.Currencies)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Key);
+        hash.AddValue(Name);
+        hash.AddValue(CountryCode);
+        hash.AddValue(RateType);
+        hash.AddValue(PivotCurrency);
+        hash.AddValue(DataUrl);
+        hash.AddValue(TermsUrl);
+        hash.AddValue(StartDate);
+        hash.AddValue(EndDate);
+        hash.AddValue(PublishCadence);
+        hash.AddValue(PublishesMissed);
+        hash.AddValue(Currencies);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

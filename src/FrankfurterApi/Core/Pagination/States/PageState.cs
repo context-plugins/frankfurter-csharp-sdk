@@ -6,25 +6,22 @@ namespace FrankfurterApi.Core.Pagination.States;
 internal sealed record PageState<TResponse> : IPageState<TResponse, PageState<TResponse>>
 {
     private readonly long? _limit;
-    private readonly Func<TResponse, int> _count;
     private readonly Func<TResponse, HttpResponseHeaders, bool?>? _hasMore;
     private readonly Func<TResponse, HttpResponseHeaders, long?>? _totalPages;
 
     internal PageState(
         long? limit,
-        Func<TResponse, int> count,
         Func<TResponse, HttpResponseHeaders, bool?>? hasMore,
         Func<TResponse, HttpResponseHeaders, long?>? totalPages)
     {
         _limit = limit;
-        _count = count;
         _hasMore = hasMore;
         _totalPages = totalPages;
     }
 
     public required long? Page { get; init; }
 
-    public PageState<TResponse>? Next(TResponse page, HttpResponseHeaders headers)
+    public PageState<TResponse>? Next(TResponse page, HttpResponseHeaders headers, int itemCount)
     {
         var totalPages = _totalPages?.Invoke(page, headers);
         var currentPage = Page ?? 1;     // normalize null to 1 in second iteration
@@ -35,12 +32,13 @@ internal sealed record PageState<TResponse> : IPageState<TResponse, PageState<TR
         if (_hasMore?.Invoke(page, headers) is { } hasMore)
             return hasMore ? this with { Page = currentPage + 1 } : null;
 
-        var count = _count(page);
+        if (totalPages is not null)
+            return this with { Page = currentPage + 1 };
 
-        if (count == 0)
+        if (itemCount == 0)
             return null;
 
-        if (totalPages is null && _limit is { } limit && count < limit)
+        if (_limit is { } limit && itemCount < limit)
             return null;
 
         return this with { Page = currentPage + 1 };
@@ -52,8 +50,7 @@ internal static class PageState
     internal static PageState<TResponse> Create<TResponse>(
         long? page,
         long? limit,
-        Func<TResponse, int> count,
         Func<TResponse, HttpResponseHeaders, bool?>? hasMore = null,
         Func<TResponse, HttpResponseHeaders, long?>? totalPages = null) =>
-        new(limit, count, hasMore, totalPages) { Page = page };
+        new(limit, hasMore, totalPages) { Page = page };
 }
