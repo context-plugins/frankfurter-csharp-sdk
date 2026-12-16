@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -42,6 +42,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GetCurrenciesAsResult(new GetCurrenciesRequest { Providers = "ECB,TCMB" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Currency>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -60,6 +81,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Currency](src/FrankfurterApi/Models/Currency.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/FrankfurterApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FrankfurterApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Currency&gt;, RawError&gt;&gt; GetCurrenciesAsResult(GetCurrenciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -108,6 +131,30 @@ catch (ApiException<GetCurrencyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GetCurrencyAsResult(new GetCurrencyRequest { Code = "USD" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CurrencyDetail
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNotFoundModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type NotFoundModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -126,6 +173,8 @@ catch (ApiException<GetCurrencyError> ex)
 **OnSuccess**: <code>[CurrencyDetail](src/FrankfurterApi/Models/CurrencyDetail.cs)</code>
 
 **OnError**: <code>[ApiException](src/FrankfurterApi/Core/Exceptions/ApiException.cs)&lt;[GetCurrencyError](src/FrankfurterApi/Errors/GetCurrencyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CurrencyDetail, GetCurrencyError&gt;&gt; GetCurrencyAsResult(GetCurrencyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -171,6 +220,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GetProvidersAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Provider>
+}
+else if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -179,6 +249,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Provider](src/FrankfurterApi/Models/Provider.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/FrankfurterApi/Core/Exceptions/ApiException.cs)&lt;[RawError](src/FrankfurterApi/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Provider&gt;, RawError&gt;&gt; GetProvidersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -233,6 +305,36 @@ catch (ApiException<GetRateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GetRateAsResult(new GetRateRequest
+{
+    Base = "EUR",
+    Quote = "USD",
+    Date = DateTimeOffset.Parse("2024-01-15T00:00:00Z"),
+    Providers = "ECB,TCMB",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type Rate
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNotFoundModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type NotFoundModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -251,6 +353,8 @@ catch (ApiException<GetRateError> ex)
 **OnSuccess**: <code>[Rate](src/FrankfurterApi/Models/Rate.cs)</code>
 
 **OnError**: <code>[ApiException](src/FrankfurterApi/Core/Exceptions/ApiException.cs)&lt;[GetRateError](src/FrankfurterApi/Errors/GetRateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;Rate, GetRateError&gt;&gt; GetRateAsResult(GetRateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -309,6 +413,40 @@ catch (ApiException<GetRatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GetRatesAsResult(new GetRatesRequest
+{
+    Date = DateTimeOffset.Parse("2024-01-15T00:00:00Z"),
+    From = DateTimeOffset.Parse("2024-01-01T00:00:00Z"),
+    To = DateTimeOffset.Parse("2024-01-31T00:00:00Z"),
+    Base = "USD",
+    Quotes = "USD,GBP,JPY",
+    Providers = "ECB,TCMB",
+    Group = Group.Month,
+    Expand = Expand.Providers,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyList<Rate>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetNotFoundModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type NotFoundModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -327,6 +465,8 @@ catch (ApiException<GetRatesError> ex)
 **OnSuccess**: <code>IReadOnlyList&lt;[Rate](src/FrankfurterApi/Models/Rate.cs)&gt;</code>
 
 **OnError**: <code>[ApiException](src/FrankfurterApi/Core/Exceptions/ApiException.cs)&lt;[GetRatesError](src/FrankfurterApi/Errors/GetRatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyList&lt;Rate&gt;, GetRatesError&gt;&gt; GetRatesAsResult(GetRatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

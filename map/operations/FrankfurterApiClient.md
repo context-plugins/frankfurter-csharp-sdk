@@ -11,6 +11,7 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
 - **Signature**: `GetCurrencies(GetCurrenciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `scope` ← `Scope`, `providers` ← `Providers`
 - **Returns**: `IReadOnlyList<Currency>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Currency>, RawError>> GetCurrenciesAsResult(GetCurrenciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -24,6 +25,7 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
 - **Signature**: `GetCurrency(GetCurrencyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Code`
 - **Returns**: `CurrencyDetail`
+- **Result**: `Task<ApiResult<CurrencyDetail, GetCurrencyError>> GetCurrencyAsResult(GetCurrencyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCurrencyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNotFoundModel([NotNullWhen(true)] out NotFoundModel? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -38,6 +40,7 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
 
 - **Signature**: `GetProviders(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `IReadOnlyList<Provider>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Provider>, RawError>> GetProvidersAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -50,6 +53,7 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
   - required: `Base`, `Quote`
 - **Query params (wire ← C#)**: `date` ← `Date`, `providers` ← `Providers`
 - **Returns**: `Rate`
+- **Result**: `Task<ApiResult<Rate, GetRateError>> GetRateAsResult(GetRateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNotFoundModel([NotNullWhen(true)] out NotFoundModel? value)` [404] · `TryGetUnprocessableEntityModel([NotNullWhen(true)] out UnprocessableEntityModel? value)` [422] · `TryGetServiceUnavailableModel([NotNullWhen(true)] out ServiceUnavailableModel? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -67,6 +71,7 @@ Accessor: `client` · Source: `src/FrankfurterApi/FrankfurterApiClient.cs` · 5 
 - **Signature**: `GetRates(GetRatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `date` ← `Date`, `from` ← `From`, `to` ← `To`, `base` ← `Base`, `quotes` ← `Quotes`, `providers` ← `Providers`, `group` ← `Group`, `expand` ← `Expand`
 - **Returns**: `IReadOnlyList<Rate>`
+- **Result**: `Task<ApiResult<IReadOnlyList<Rate>, GetRatesError>> GetRatesAsResult(GetRatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNotFoundModel([NotNullWhen(true)] out NotFoundModel? value)` [404] · `TryGetUnprocessableEntityModel([NotNullWhen(true)] out UnprocessableEntityModel? value)` [422] · `TryGetServiceUnavailableModel([NotNullWhen(true)] out ServiceUnavailableModel? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
